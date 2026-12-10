@@ -13,7 +13,7 @@
 		@csrf
 	</form>
 
-	<form method="post" action="{{ route('profile.update') }}" class="mt-6 space-y-6">
+	<form method="post" action="{{ route('old.profile.update') }}" enctype="multipart/form-data" class="mt-6 space-y-6">
 		@csrf
 		@method('patch')
 
@@ -24,8 +24,15 @@
 			<x-input-error class="mt-2" :messages="$errors->get('name')"/>
 		</div>
 
+        <div>
+            <x-input-label for="name" :value="__('auth.surname')"/>
+            <x-text-input id="name" name="name" type="text" class="mt-1 block w-full" :value="old('lastname', $user->lastname)"
+                          required autofocus autocomplete="lastname"/>
+            <x-input-error class="mt-2" :messages="$errors->get('lastname')"/>
+        </div>
+
 		<div>
-			<x-input-label for="email" :value="__('Email')"/>
+			<x-input-label for="email" :value="__('auth.email')"/>
 			<x-text-input id="email" name="email" type="email" class="mt-1 block w-full"
 						  :value="old('email', $user->email)" required autocomplete="username"/>
 			<x-input-error class="mt-2" :messages="$errors->get('email')"/>
@@ -49,6 +56,34 @@
 				</div>
 			@endif
 		</div>
+
+		<div>
+			<x-input-label for="date_of_birth" :value="__('register.date_of_birth')"/>
+			<x-text-input id="date_of_birth" name="date_of_birth" type="date" class="mt-1 block w-full"
+						  :value="old('date_of_birth', $user->date_of_birth?->toDateString())" autocomplete="bday"/>
+			<x-input-error class="mt-2" :messages="$errors->get('date_of_birth')"/>
+		</div>
+
+		<div>
+			<x-input-label for="profile_photo" :value="__('register.photo')"/>
+			<div class="mt-2 flex items-center gap-4">
+				<img id="profile-photo-preview" src="{{ $user->profilePhotoUrl() }}" alt="{{ $user->name }}"
+					 class="h-16 w-16 rounded-full border border-gray-300 object-cover dark:border-gray-600">
+				<div class="flex-1">
+					<input id="profile_photo" name="profile_photo" type="file" accept="image/jpeg,image/png,image/gif"
+						   class="block w-full text-sm text-gray-700 file:mr-3 file:rounded-md file:border-0 file:bg-blue-600 file:px-3 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-blue-700 dark:text-gray-300">
+					<p class="mt-1 text-xs text-gray-500 dark:text-gray-400">JPG, PNG, GIF · до 2 МБ</p>
+					<x-input-error class="mt-2" :messages="$errors->get('profile_photo')"/>
+				</div>
+			</div>
+		</div>
+
+		<script>
+			document.getElementById('profile_photo')?.addEventListener('change', (event) => {
+				const file = event.target.files?.[0];
+				if (file) document.getElementById('profile-photo-preview').src = URL.createObjectURL(file);
+			});
+		</script>
 
 		<div class="flex items-center gap-4">
 			<x-primary-button>@lang('auth.save')</x-primary-button>

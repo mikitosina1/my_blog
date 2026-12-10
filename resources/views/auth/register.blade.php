@@ -7,7 +7,7 @@
 
 			<!-- Name -->
 			<div>
-				<x-input-label for="name" :value="__('Name')"/>
+				<x-input-label for="name" :value="__('register.name')"/>
 				<x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required
 							  autofocus autocomplete="name"/>
 				<x-input-error :messages="$errors->get('name')" class="mt-2"/>
@@ -15,15 +15,23 @@
 
 			<!-- Lastname -->
 			<div>
-				<x-input-label for="lastname" :value="__('Lastname')"/>
+				<x-input-label for="lastname" :value="__('register.sname')"/>
 				<x-text-input id="lastname" class="block mt-1 w-full" type="text" name="lastname"
-							  :value="old('lastname')" required autocomplete="lastname"/>
+							  :value="old('lastname')" autocomplete="lastname"/>
 				<x-input-error :messages="$errors->get('lastname')" class="mt-2"/>
+			</div>
+
+			<!-- Date of birth -->
+			<div class="mt-4">
+				<x-input-label for="date_of_birth" :value="__('register.date_of_birth')"/>
+				<x-text-input id="date_of_birth" class="block mt-1 w-full" type="date" name="date_of_birth"
+							  :value="old('date_of_birth')" autocomplete="bday"/>
+				<x-input-error :messages="$errors->get('date_of_birth')" class="mt-2"/>
 			</div>
 
 			<!-- Email Address -->
 			<div class="mt-4">
-				<x-input-label for="email" :value="__('Email')"/>
+				<x-input-label for="email" :value="__('register.email')"/>
 				<x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')"
 							  required autocomplete="username"/>
 				<x-input-error :messages="$errors->get('email')" class="mt-2"/>
@@ -31,7 +39,7 @@
 
 			<!-- Password -->
 			<div class="mt-4">
-				<x-input-label for="password" :value="__('Password')"/>
+				<x-input-label for="password" :value="__('register.pw')"/>
 
 				<x-text-input id="password" class="block mt-1 w-full"
 							  type="password"
@@ -43,7 +51,7 @@
 
 			<!-- Confirm Password -->
 			<div class="mt-4">
-				<x-input-label for="password_confirmation" :value="__('Confirm Password')"/>
+				<x-input-label for="password_confirmation" :value="__('register.2pw')"/>
 
 				<x-text-input id="password_confirmation" class="block mt-1 w-full"
 							  type="password"
@@ -54,19 +62,19 @@
 
 			<!-- Photo -->
 			<div class="mt-4">
-				<x-input-label for="profile_photo" :value="__('Picture Link')"/>
+				<x-input-label for="profile_photo" :value="__('register.photo')"/>
 
 				<x-photo-input id="profile_photo" class="block mt-1 w-full"
 							   type="file"
 							   name="profile_photo"
 							   :enctype="true"/>
 
-				<x-input-error :messages="$errors->get('picture_link')" class="mt-2"/>
+				<x-input-error :messages="$errors->get('profile_photo')" class="mt-2"/>
 			</div>
 
 			<!-- BIO -->
 			<div class="mt-4">
-				<x-input-label for="bio" :value="__('BIO')"/>
+				<x-input-label for="bio" :value="__('register.bio')"/>
 
 				<x-textarea-input id="bio" class="block mt-1 w-full"
 								  type="text"
@@ -76,11 +84,11 @@
 			<div class="flex items-center justify-end mt-4">
 				<a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800"
 				   href="{{ route('login') }}">
-					{{ __('Already registered?') }}
+					{{ __('auth.has_account') }}
 				</a>
 
 				<x-primary-button class="ms-4">
-					{{ __('Register') }}
+					{{ __('register.subm') }}
 				</x-primary-button>
 			</div>
 		</form>
