@@ -1,7 +1,6 @@
 <?php
 
 return [
-
     /*
     |--------------------------------------------------------------------------
     | Authentication Language Lines
@@ -12,6 +11,34 @@ return [
     | these language lines according to your application's requirements.
     |
     */
+
+    'login_title' => 'Вход',
+    'register_title' => 'Регистрация',
+    'profile_title' => 'Профиль',
+    'settings_title' => 'Настройки аккаунта',
+    'security_title' => 'Безопасность',
+    'delete_account_error' => 'Не удалось удалить аккаунт. Проверьте пароль и попробуйте ещё раз.',
+    'email' => 'Электронная почта',
+    'email_placeholder' => 'name@example.com',
+    'password_placeholder' => 'Введите пароль',
+    'remember' => 'Запомнить меня',
+    'sign_in' => 'Войти',
+    'signing_in' => 'Входим…',
+    'no_account' => 'Нет аккаунта?',
+    'register' => 'Зарегистрироваться',
+    'has_account' => 'Уже зарегистрированы?',
+    'first_name' => 'Имя',
+    'last_name' => 'Фамилия',
+    'date_of_birth' => 'Дата рождения',
+    'optional' => 'необязательно',
+    'create_account' => 'Создать аккаунт',
+    'creating_account' => 'Создаём аккаунт…',
+    'photo' => 'Фото профиля',
+    'save_profile' => 'Сохранить профиль',
+    'saving' => 'Сохраняем…',
+    'login_error' => 'Не удалось войти.',
+    'register_error' => 'Не удалось создать аккаунт.',
+    'save_error' => 'Не удалось сохранить профиль.',
 
     'failed' => 'Эти учетные данные не соответствуют нашим записям.',
     'password' => 'Пароль неверен.',
@@ -33,6 +60,9 @@ return [
     'password_insurance' => 'Убедитесь, что ваша учетная запись использует длинный и случайный пароль, чтобы оставаться в безопасности.',
     'current_password' => 'Текущий пароль',
     'new_password' => 'Новый пароль',
+    'password_updated' => 'Пароль успешно изменён.',
+    'password_error' => 'Не удалось изменить пароль.',
+    'email_verification_error' => 'Не удалось отправить письмо для подтверждения.',
 
     'confirm_password' => 'Введите повторно новый пароль',
     'delete_account' => 'Удалить аккаунт',

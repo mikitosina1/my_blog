@@ -4,6 +4,7 @@ import AppLayout from '@/layouts/AppLayout';
 
 import About from '@/pages/About/About';
 import Home from '@/pages/Home/Home';
+import {LoginPage, RegisterPage, ProfilePage, SettingsPage} from '@/pages/Auth/AuthPages';
 
 import modules from './generated/modules';
 
@@ -22,6 +23,10 @@ const coreRoutes = [
             title: 'about.about.title',
         },
     },
+    {path: 'login', element: <LoginPage/>, handle: {title: 'user_cloud.login'}},
+    {path: 'register', element: <RegisterPage/>, handle: {title: 'user_cloud.register'}},
+    {path: 'profile', element: <ProfilePage/>, handle: {title: 'user_cloud.profile'}},
+    {path: 'settings', element: <SettingsPage/>, handle: {title: 'auth.security_title'}},
 ];
 
 const moduleRoutes = modules.flatMap(
@@ -39,9 +44,6 @@ const router = createBrowserRouter(
             ],
         },
     ],
-    {
-        basename: '/react',
-    },
 );
 
 export default router;

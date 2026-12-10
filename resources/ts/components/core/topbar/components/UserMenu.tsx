@@ -131,15 +131,15 @@ export default function UserMenu() {
                     </span>
                 </a>
 
-                <button
-                    type="button"
+                <a
+                    href="/settings"
                     className="user-menu__item"
                 >
                     <Settings size={17}/>
                     <span>
-                        {tr.t('user_cloud.settings')}
+                        {tr.t('auth.security_title')}
                     </span>
-                </button>
+                </a>
 
                 <div className="user-menu__divider"/>
 

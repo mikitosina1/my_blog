@@ -31,6 +31,7 @@ class StoreUserRequest extends FormRequest
         return [
             'name' => 'required|string|max:250|min:3',
             'lastname' => 'nullable|string|max:250',
+            'date_of_birth' => ['nullable', 'date', 'before_or_equal:today'],
             'email' => [
                 'required',
                 'string',

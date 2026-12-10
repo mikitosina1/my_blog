@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\URL;
 use Laravel\Sanctum\HasApiTokens;
 
 /**
@@ -17,6 +19,7 @@ use Laravel\Sanctum\HasApiTokens;
  * @property int $id basic user id
  * @property string $name user name
  * @property string $lastname user lastname
+ * @property string|null $date_of_birth user date of birth
  * @property string $email user email
  * @property string|null $email_verified_at account verified at
  * @property string $password user password
@@ -41,6 +44,7 @@ class User extends Authenticatable implements MustVerifyEmail
     protected $fillable = [
         'name',
         'lastname',
+        'date_of_birth',
         'email',
         'email_verified_at',
         'password',
@@ -68,6 +72,7 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'date_of_birth' => 'date:Y-m-d',
         'password' => 'hashed',
     ];
 
@@ -81,5 +86,12 @@ class User extends Authenticatable implements MustVerifyEmail
     public function isAdmin(): bool
     {
         return $this->role->title === Role::ADMIN;
+    }
+
+    public function profilePhotoUrl(): string
+    {
+        return $this->profile_photo && $this->profile_photo !== 'defUser.jpg'
+            ? Storage::disk('public')->url('profile_photos/'.$this->profile_photo)
+            : URL::to('images/defUser.jpg');
     }
 }

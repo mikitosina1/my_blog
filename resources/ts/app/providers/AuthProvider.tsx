@@ -4,7 +4,9 @@ export interface User {
     id: number;
     name: string;
     lastname: string;
+    date_of_birth: string | null;
     email: string;
+    email_verified: boolean;
     role: string | null;
     profile_photo: string | null;
 }
@@ -14,6 +16,7 @@ interface AuthContextValue {
     isAuthenticated: boolean;
     isLoading: boolean;
     logout: () => Promise<void>;
+    refreshUser: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(
@@ -76,31 +79,16 @@ export default function AuthProvider({
     }, [loadUser]);
 
     const logout = useCallback(async () => {
-        const csrfToken = document
-            .querySelector<HTMLMetaElement>(
-                'meta[name="csrf-token"]',
-            )
-            ?.content;
-
-        const response = await fetch('/logout', {
-            method: 'POST',
-            credentials: 'same-origin',
-            headers: {
-                Accept: 'application/json',
-                'X-Requested-With': 'XMLHttpRequest',
-                ...(csrfToken
-                    ? {'X-CSRF-TOKEN': csrfToken}
-                    : {}),
-            },
-        });
-
-        if (!response.ok) {
-            throw new Error(
-                `Logout failed: ${response.status}`,
-            );
-        }
-
+        const {default: api} = await import('@/services/ApiClient');
+        await api.post('/api/v1/auth/logout');
         setUser(null);
+    }, []);
+
+    const refreshUser = useCallback(async () => {
+        const response = await fetch('/api/v1/me', {credentials: 'same-origin', headers: {Accept: 'application/json'}});
+        if (!response.ok) throw new Error('Failed to refresh user.');
+        const data: {data: User} = await response.json();
+        setUser(data.data);
     }, []);
 
     const value = useMemo<AuthContextValue>(
@@ -109,8 +97,9 @@ export default function AuthProvider({
             isAuthenticated: user !== null,
             isLoading,
             logout,
+            refreshUser,
         }),
-        [user, isLoading, logout],
+        [user, isLoading, logout, refreshUser],
     );
 
     return (

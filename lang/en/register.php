@@ -8,6 +8,7 @@ return [
     '2pw' => 'Confirm Password',
     'photo' => 'Photo',
     'bio' => 'Bio',
+    'date_of_birth' => 'Date of birth',
     'subm' => 'Register',
     'remember' => 'Remember me',
 ];

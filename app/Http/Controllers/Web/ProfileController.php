@@ -8,22 +8,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\DeleteProfileRequest;
 use App\Http\Requests\ProfileUpdateRequest;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
-    /**
-     * Display the user's profile form.
-     *
-     * @return View
-     */
-    public function edit(): View
-    {
-        return view('profile.edit', [
-            'user' => auth()->user(),
-        ]);
-    }
-
     /**
      * Update the user's profile information.
      *
@@ -37,10 +24,10 @@ class ProfileController extends Controller
     ): RedirectResponse {
         $action->execute(
             $request->user(),
-            $request->validated(),
+            $request->toData(),
         );
 
-        return to_route('profile.edit')
+        return to_route('old.profile.edit')
             ->with('status', 'profile-updated');
     }
 
@@ -56,6 +43,6 @@ class ProfileController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return to_route('home');
+        return to_route('old.home');
     }
 }

@@ -33,6 +33,8 @@ class AppBootstrapService
             'about' => trans('about'),
             'basic' => trans('basic'),
             'user_cloud' => trans('user_cloud'),
+            'auth' => trans('auth'),
+            'register' => trans('register'),
         ];
     }
 

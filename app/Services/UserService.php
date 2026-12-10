@@ -46,6 +46,7 @@ class UserService
         return [
             'name' => $validatedData['name'],
             'lastname' => $validatedData['lastname'] ?? '',
+            'date_of_birth' => $validatedData['date_of_birth'] ?? null,
             'email' => $validatedData['email'],
             'email_verified_at' => null,
             'password' => bcrypt($validatedData['password']),
