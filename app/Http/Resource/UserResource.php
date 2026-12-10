@@ -5,6 +5,7 @@ namespace App\Http\Resource;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Storage;
 
 /**
@@ -23,7 +24,9 @@ class UserResource extends JsonResource
             'email' => $this->email,
             'role' => $this->role?->title,
             'profile_photo' => $this->profile_photo
-                ? Storage::disk('public')->url('profile_photos/'.$this->profile_photo)
+                ? ($this->profile_photo === 'defUser.jpg'
+                    ? URL::to('images/defUser.jpg')
+                    : Storage::disk('public')->url('profile_photos/'.$this->profile_photo))
                 : null,
         ];
     }
