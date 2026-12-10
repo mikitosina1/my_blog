@@ -39,8 +39,22 @@ class MenuService {
             ...this.getCoreMenu(),
             ...this.getModuleMenu(),
         ]
-            .filter((item) => this.canAccess(item, user))
+            .map((item) => this.filterAccessible(item, user))
+            .filter((item): item is MenuItem => item !== null)
             .sort((a, b) => a.order - b.order);
+    }
+
+    private filterAccessible(item: MenuItem, user: User | null): MenuItem | null {
+        const children = item.children
+            ?.map((child) => this.filterAccessible(child, user))
+            .filter((child): child is MenuItem => child !== null)
+            .sort((a, b) => a.order - b.order);
+
+        if (!this.canAccess(item, user) && !children?.length) {
+            return null;
+        }
+
+        return {...item, children};
     }
 
     private canAccess(

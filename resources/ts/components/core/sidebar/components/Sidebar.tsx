@@ -11,10 +11,7 @@ export default function Sidebar() {
     return (
         <>
             {items.map(item => (
-                <SidebarItem
-                    key={item.id}
-                    {...item}
-                />
+                <SidebarItem key={item.id} item={item}/>
             ))}
         </>
     );

@@ -85,6 +85,28 @@
     text-overflow: ellipsis;
 }
 
+.sidebar-group__toggle {
+    text-align: left;
+    background: transparent;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.sidebar-group__toggle:hover { background: var(--color-surface-hover); color: var(--color-text); }
+.sidebar-group__toggle:focus-visible { outline: 2px solid var(--color-focus-ring, var(--color-primary)); outline-offset: 2px; }
+
+.sidebar-group__chevron {
+    flex-shrink: 0;
+    margin-left: auto;
+    transition: transform var(--transition-fast);
+}
+
+.sidebar-group__chevron.is-expanded { transform: rotate(180deg); }
+.sidebar-group__children { display: flex; flex-direction: column; gap: var(--space-1); margin: var(--space-1) 0 var(--space-2); }
+.sidebar-item--nested { min-height: 38px; padding-left: calc(var(--space-3) + 19px + var(--space-3)); font-size: var(--font-size-xs); }
+.sidebar-item--nested .sidebar-item__icon { width: 16px; height: 16px; margin-right: var(--space-2); }
+
 /*
 |--------------------------------------------------------------------------
 | Active
