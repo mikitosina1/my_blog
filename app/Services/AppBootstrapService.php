@@ -143,7 +143,7 @@ class AppBootstrapService
             return [];
         }
 
-        $translations = [];
+        $translationFiles = [];
 
         foreach (File::files($path) as $file) {
             if ($file->getExtension() !== 'php') {
@@ -152,16 +152,13 @@ class AppBootstrapService
 
             $data = require $file->getRealPath();
 
-            if (!is_array($data)) {
+            if (!\is_array($data)) {
                 continue;
             }
 
-            $translations = array_replace_recursive(
-                $translations,
-                $data,
-            );
+            $translationFiles[] = $data;
         }
 
-        return $translations;
+        return array_replace_recursive([], ...$translationFiles);
     }
 }
