@@ -1,10 +1,11 @@
-import {createBrowserRouter} from 'react-router-dom';
+import {createBrowserRouter, type RouteObject} from 'react-router-dom';
 
 import AppLayout from '@/layouts/AppLayout';
 
 import About from '@/pages/About/About';
 import Home from '@/pages/Home/Home';
 import {LoginPage, RegisterPage, ProfilePage, SettingsPage} from '@/pages/Auth/AuthPages';
+import NotFoundPage from '@/pages/NotFound/NotFoundPage';
 
 import modules from './generated/modules';
 
@@ -29,21 +30,20 @@ const coreRoutes = [
     {path: 'settings', element: <SettingsPage/>, handle: {title: 'auth.security_title'}},
 ];
 
-const moduleRoutes = modules.flatMap(
-    (module) => module.routes ?? [],
-);
+export default function createAppRouter(enabledModules: string[]) {
+    const moduleRoutes: RouteObject[] = modules.flatMap(
+        (module) => enabledModules.includes(module.id) ? module.routes ?? [] : [],
+    );
 
-const router = createBrowserRouter(
-    [
+    return createBrowserRouter([
         {
             path: '/',
             element: <AppLayout/>,
             children: [
                 ...coreRoutes,
                 ...moduleRoutes,
+                {path: '*', element: <NotFoundPage/>},
             ],
         },
-    ],
-);
-
-export default router;
+    ]);
+}

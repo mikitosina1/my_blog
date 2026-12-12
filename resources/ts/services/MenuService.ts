@@ -1,6 +1,7 @@
 import modules from '@/app/generated/modules';
 import type {User} from '@/app/providers/AuthProvider';
 import type {MenuItem} from '@/types/Menu';
+import BootstrapService from './BootstrapService';
 
 class MenuService {
 
@@ -30,7 +31,7 @@ class MenuService {
 
     public getModuleMenu(): MenuItem[] {
         return modules.flatMap(
-            (module) => module.navigation ?? [],
+            (module) => BootstrapService.isModuleEnabled(module.id) ? module.navigation ?? [] : [],
         );
     }
 

@@ -1,5 +1,6 @@
 export interface BootstrapData {
     locale: string;
+    enabledModules: string[];
 
     translations: {
         core: Record<string, unknown>;

@@ -21,6 +21,14 @@ class BootstrapService {
         return this.get().locale;
     }
 
+    public getEnabledModules(): string[] {
+        return this.get().enabledModules;
+    }
+
+    public isModuleEnabled(moduleId: string): boolean {
+        return this.getEnabledModules().includes(moduleId);
+    }
+
     public getTranslations(): BootstrapData['translations'] {
         return this.get().translations;
     }

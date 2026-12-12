@@ -16,6 +16,7 @@ class AppBootstrapService
     {
         return [
             'locale' => app()->getLocale(),
+            'enabledModules' => $this->getEnabledModuleAliases(),
 
             'translations' => [
                 'core' => $this->getCoreTranslations(),
@@ -35,6 +36,7 @@ class AppBootstrapService
             'user_cloud' => trans('user_cloud'),
             'auth' => trans('auth'),
             'register' => trans('register'),
+            'errors' => trans('errors'),
         ];
     }
 
@@ -91,6 +93,20 @@ class AppBootstrapService
                 static fn (bool $enabled): bool => $enabled,
             ),
         );
+    }
+
+    private function getEnabledModuleAliases(): array
+    {
+        $aliases = [];
+
+        foreach ($this->getEnabledModules() as $moduleName) {
+            $module = $this->getModuleDefinition($moduleName);
+            if (isset($module['alias']) && is_string($module['alias'])) {
+                $aliases[] = $module['alias'];
+            }
+        }
+
+        return $aliases;
     }
 
     /**
