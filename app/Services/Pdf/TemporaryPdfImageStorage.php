@@ -7,11 +7,11 @@ use Illuminate\Support\Facades\Storage;
 
 class TemporaryPdfImageStorage
 {
-    private ?string $path = null;
+    private ?string $path = NULL;
 
     public function store(?UploadedFile $photo): string
     {
-        if ($photo === null) {
+        if ($photo === NULL){
             return '';
         }
 
@@ -24,9 +24,9 @@ class TemporaryPdfImageStorage
 
     public function cleanup(): void
     {
-        if ($this->path !== null) {
+        if ($this->path !== NULL){
             Storage::delete($this->path);
-            $this->path = null;
+            $this->path = NULL;
         }
     }
 }

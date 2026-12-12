@@ -13,11 +13,29 @@ final class ModulePermissionService
     {
         $class = $this->resolveClass($moduleName);
 
-        if ($class === null) {
+        if ($class === NULL){
             return [];
         }
 
         return $class::all();
+    }
+
+    /**
+     * @return class-string<ModulePermissions>|null
+     */
+    private function resolveClass(string $moduleName): ?string
+    {
+        $class = sprintf('Modules\\%s\\App\\Permissions\\%sPermissions', $moduleName, $moduleName);
+
+        if (!class_exists($class)){
+            return NULL;
+        }
+
+        if (!is_subclass_of($class, ModulePermissions::class)){
+            return NULL;
+        }
+
+        return $class;
     }
 
     /**
@@ -27,32 +45,10 @@ final class ModulePermissionService
     {
         $class = $this->resolveClass($moduleName);
 
-        if ($class === null) {
+        if ($class === NULL){
             return [];
         }
 
         return $class::defaults();
-    }
-
-    /**
-     * @return class-string<ModulePermissions>|null
-     */
-    private function resolveClass(string $moduleName): ?string
-    {
-        $class = sprintf(
-            'Modules\\%s\\App\\Permissions\\%sPermissions',
-            $moduleName,
-            $moduleName,
-        );
-
-        if (! class_exists($class)) {
-            return null;
-        }
-
-        if (! is_subclass_of($class, ModulePermissions::class)) {
-            return null;
-        }
-
-        return $class;
     }
 }

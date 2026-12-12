@@ -8,7 +8,7 @@ class DeleteProfileRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true;
+        return TRUE;
     }
 
     /**
@@ -16,12 +16,7 @@ class DeleteProfileRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            'password' => [
-                'required',
-                'current_password',
-            ],
-        ];
+        return ['password' => ['required', 'current_password',],];
     }
 
     public function errorBag(): string

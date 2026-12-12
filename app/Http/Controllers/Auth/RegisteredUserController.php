@@ -13,9 +13,9 @@ use Illuminate\View\View;
 
 class RegisteredUserController extends Controller
 {
-    public function __construct(
-        private readonly UserService $userService
-    ) {}
+    public function __construct(private readonly UserService $userService)
+    {
+    }
 
     /**
      * Display the registration view.

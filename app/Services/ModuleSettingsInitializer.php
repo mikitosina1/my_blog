@@ -8,45 +8,35 @@ use Illuminate\Support\Facades\Schema;
 
 final readonly class ModuleSettingsInitializer
 {
-    public function __construct(
-        private ModulePermissionService $permissions,
-        private ModuleSettingsService $settings,
-    ) {}
+    public function __construct(private ModulePermissionService $permissions, private ModuleSettingsService $settings)
+    {
+    }
 
     /**
      * @param string $moduleName
      * @param string $moduleId
      * @return ModuleSettings|null
      */
-    public function initialize(
-        string $moduleName,
-        string $moduleId
-    ): ?ModuleSettings {
-        if (! Schema::hasTable('roles') || ! Schema::hasTable('module_settings')) {
-            return null;
+    public function initialize(string $moduleName, string $moduleId): ?ModuleSettings
+    {
+        if (!Schema::hasTable('roles') || !Schema::hasTable('module_settings')){
+            return NULL;
         }
 
         $availablePermissions = $this->permissions->get($moduleName);
 
-        if ($availablePermissions === []) {
+        if ($availablePermissions === []){
             return $this->settings->get($moduleId);
         }
 
-        $defaults = $this->normalizeDefaults(
-            $this->permissions->getDefaults($moduleName),
-            $availablePermissions,
-        );
+        $defaults = $this->normalizeDefaults($this->permissions->getDefaults($moduleName), $availablePermissions);
 
         $moduleSettings = $this->settings->get($moduleId);
         $current = $moduleSettings->getSettings();
 
-        $mergedPermissions = $this->mergePermissions(
-            $current['permissions'] ?? [],
-            $defaults,
-            $availablePermissions,
-        );
+        $mergedPermissions = $this->mergePermissions($current['permissions'] ?? [], $defaults, $availablePermissions);
 
-        if (($current['permissions'] ?? []) === $mergedPermissions) {
+        if (($current['permissions'] ?? []) === $mergedPermissions){
             return $moduleSettings;
         }
 
@@ -64,24 +54,20 @@ final readonly class ModuleSettingsInitializer
      */
     private function normalizeDefaults(array $defaults, array $availablePermissions): array
     {
-        $roleIdsByTitle = Role::query()
-            ->pluck('id', 'title')
-            ->mapWithKeys(fn ($id, string $title) => [$title => (string) $id])
-            ->all();
+        $roleIdsByTitle = Role::query()->pluck('id', 'title')->mapWithKeys(fn($id,
+                string $title) => [$title => (string)$id])->all();
 
         $normalized = [];
 
-        foreach ($defaults as $role => $rolePermissions) {
-            $roleId = is_numeric($role)
-                ? (string) $role
-                : ($roleIdsByTitle[$role] ?? null);
+        foreach ($defaults as $role => $rolePermissions){
+            $roleId = is_numeric($role) ? (string)$role : ($roleIdsByTitle[$role] ?? NULL);
 
-            if ($roleId === null || $roleId === '0') {
+            if ($roleId === NULL || $roleId === '0'){
                 continue;
             }
 
-            foreach ($availablePermissions as $permission) {
-                $normalized[$roleId][$permission] = (bool) ($rolePermissions[$permission] ?? false);
+            foreach ($availablePermissions as $permission){
+                $normalized[$roleId][$permission] = (bool)($rolePermissions[$permission] ?? FALSE);
             }
         }
 
@@ -94,15 +80,12 @@ final readonly class ModuleSettingsInitializer
      * @param array<string> $availablePermissions
      * @return array<string, array<string, bool>>
      */
-    private function mergePermissions(
-        array $current,
-        array $defaults,
-        array $availablePermissions,
-    ): array {
-        foreach ($defaults as $roleId => $rolePermissions) {
-            foreach ($availablePermissions as $permission) {
-                if (! array_key_exists($permission, $current[$roleId] ?? [])) {
-                    $current[$roleId][$permission] = $rolePermissions[$permission] ?? false;
+    private function mergePermissions(array $current, array $defaults, array $availablePermissions): array
+    {
+        foreach ($defaults as $roleId => $rolePermissions){
+            foreach ($availablePermissions as $permission){
+                if (!array_key_exists($permission, $current[$roleId] ?? [])){
+                    $current[$roleId][$permission] = $rolePermissions[$permission] ?? FALSE;
                 }
             }
         }

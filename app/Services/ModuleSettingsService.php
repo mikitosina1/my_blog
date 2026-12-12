@@ -6,25 +6,18 @@ use App\Models\ModuleSettings;
 
 class ModuleSettingsService
 {
-    public function get(string $moduleId): ModuleSettings
+    public function update(string $moduleId, array $settings): ModuleSettings
     {
-        return ModuleSettings::firstOrCreate(
-            ['module_id' => $moduleId],
-            ['settings' => []],
-        );
-    }
-
-    public function update(
-        string $moduleId,
-        array $settings
-    ): ModuleSettings {
         $moduleSettings = $this->get($moduleId);
 
-        $moduleSettings->update([
-            'settings' => $settings,
-        ]);
+        $moduleSettings->update(['settings' => $settings,]);
 
         return $moduleSettings->refresh();
+    }
+
+    public function get(string $moduleId): ModuleSettings
+    {
+        return ModuleSettings::firstOrCreate(['module_id' => $moduleId], ['settings' => []]);
     }
 
     public function delete(string $moduleId): void

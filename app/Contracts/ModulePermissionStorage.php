@@ -10,9 +10,5 @@ interface ModulePermissionStorage
      * @param string $permission
      * @return bool
      */
-    public function allows(
-        string $module,
-        int $roleId,
-        string $permission,
-    ): bool;
+    public function allows(string $module, int $roleId, string $permission): bool;
 }

@@ -10,9 +10,9 @@ use Symfony\Component\HttpFoundation\Response;
 
 class GeneratePdfController extends Controller
 {
-    public function __construct(
-        private readonly GeneratePdfAction $action,
-    ) {}
+    public function __construct(private readonly GeneratePdfAction $action)
+    {
+    }
 
     /**
      * @param GeneratePdfRequest $request
@@ -20,12 +20,9 @@ class GeneratePdfController extends Controller
      */
     public function __invoke(GeneratePdfRequest $request): Response
     {
-        $pdf = $this->action->execute(
-            GeneratePdfData::fromRequest($request)
-        );
+        $pdf = $this->action->execute(GeneratePdfData::fromRequest($request));
 
-        return response($pdf)
-            ->header('Content-Type', 'application/pdf')
-            ->header('Content-Disposition', 'inline; filename="resume.pdf"');
+        return response($pdf)->header('Content-Type', 'application/pdf')->header('Content-Disposition',
+                'inline; filename="resume.pdf"');
     }
 }

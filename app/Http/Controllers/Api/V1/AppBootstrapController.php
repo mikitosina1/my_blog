@@ -9,9 +9,9 @@ use JsonException;
 
 readonly class AppBootstrapController
 {
-    public function __construct(
-        private AppBootstrapService $bootstrap,
-    ) {}
+    public function __construct(private AppBootstrapService $bootstrap)
+    {
+    }
 
     /**
      * @throws FileNotFoundException
@@ -19,8 +19,6 @@ readonly class AppBootstrapController
      */
     public function __invoke(): JsonResponse
     {
-        return response()->json(
-            $this->bootstrap->get()
-        );
+        return response()->json($this->bootstrap->get());
     }
 }

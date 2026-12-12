@@ -5,6 +5,7 @@ namespace App\Services;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Support\Facades\File;
 use JsonException;
+use function is_array;
 
 class AppBootstrapService
 {
@@ -14,94 +15,20 @@ class AppBootstrapService
      */
     public function get(): array
     {
-        return [
-            'locale' => app()->getLocale(),
-            'enabledModules' => $this->getEnabledModuleAliases(),
+        return ['locale' => app()->getLocale(), 'enabledModules' => $this->getEnabledModuleAliases(),
 
-            'translations' => [
-                'core' => $this->getCoreTranslations(),
-            ],
+            'translations' => ['core' => $this->getCoreTranslations(),],
 
-            'modules' => $this->getModuleTranslations(),
-        ];
-    }
-
-    private function getCoreTranslations(): array
-    {
-        return [
-            'aside' => trans('aside'),
-            'home' => trans('home'),
-            'about' => trans('about'),
-            'basic' => trans('basic'),
-            'user_cloud' => trans('user_cloud'),
-            'auth' => trans('auth'),
-            'register' => trans('register'),
-            'errors' => trans('errors'),
-        ];
-    }
-
-    /**
-     * @throws FileNotFoundException
-     * @throws JsonException
-     */
-    private function getModuleTranslations(): array
-    {
-        $translations = [];
-
-        foreach ($this->getEnabledModules() as $moduleName) {
-            $module = $this->getModuleDefinition($moduleName);
-
-            if ($module === null) {
-                continue;
-            }
-
-            $moduleTranslations = $this->loadModuleTranslations(
-                $moduleName
-            );
-
-            if ($moduleTranslations === []) {
-                continue;
-            }
-
-            $translations[$module['alias']] = $moduleTranslations;
-        }
-
-        return $translations;
-    }
-
-    /**
-     * @throws FileNotFoundException
-     * @throws JsonException
-     */
-    private function getEnabledModules(): array
-    {
-        $path = base_path('modules_statuses.json');
-
-        if (!File::exists($path)) {
-            return [];
-        }
-
-        $statuses = json_decode(
-            File::get($path),
-            true,
-            flags: JSON_THROW_ON_ERROR,
-        );
-
-        return array_keys(
-            array_filter(
-                $statuses,
-                static fn (bool $enabled): bool => $enabled,
-            ),
-        );
+            'modules' => $this->getModuleTranslations(),];
     }
 
     private function getEnabledModuleAliases(): array
     {
         $aliases = [];
 
-        foreach ($this->getEnabledModules() as $moduleName) {
+        foreach ($this->getEnabledModules() as $moduleName){
             $module = $this->getModuleDefinition($moduleName);
-            if (isset($module['alias']) && is_string($module['alias'])) {
+            if (isset($module['alias']) && is_string($module['alias'])){
                 $aliases[] = $module['alias'];
             }
         }
@@ -113,46 +40,88 @@ class AppBootstrapService
      * @throws FileNotFoundException
      * @throws JsonException
      */
+    private function getEnabledModules(): array
+    {
+        $path = base_path('modules_statuses.json');
+
+        if (!File::exists($path)){
+            return [];
+        }
+
+        $statuses = json_decode(File::get($path), TRUE, flags: JSON_THROW_ON_ERROR);
+
+        return array_keys(array_filter($statuses, static fn(bool $enabled): bool => $enabled));
+    }
+
+    /**
+     * @throws FileNotFoundException
+     * @throws JsonException
+     */
     private function getModuleDefinition(string $moduleName): ?array
     {
         $path = module_path($moduleName, 'module.json');
 
-        if (!File::exists($path)) {
-            return null;
+        if (!File::exists($path)){
+            return NULL;
         }
 
-        $module = json_decode(
-            File::get($path),
-            true,
-            flags: JSON_THROW_ON_ERROR,
-        );
+        $module = json_decode(File::get($path), TRUE, flags: JSON_THROW_ON_ERROR);
 
-        return is_array($module) ? $module : null;
+        return is_array($module) ? $module : NULL;
+    }
+
+    private function getCoreTranslations(): array
+    {
+        return ['aside' => trans('aside'), 'home' => trans('home'), 'about' => trans('about'), 'basic' => trans('basic'), 'user_cloud' => trans('user_cloud'), 'auth' => trans('auth'), 'register' => trans('register'), 'errors' => trans('errors'),];
+    }
+
+    /**
+     * @throws FileNotFoundException
+     * @throws JsonException
+     */
+    private function getModuleTranslations(): array
+    {
+        $translations = [];
+
+        foreach ($this->getEnabledModules() as $moduleName){
+            $module = $this->getModuleDefinition($moduleName);
+
+            if ($module === NULL){
+                continue;
+            }
+
+            $moduleTranslations = $this->loadModuleTranslations($moduleName);
+
+            if ($moduleTranslations === []){
+                continue;
+            }
+
+            $translations[$module['alias']] = $moduleTranslations;
+        }
+
+        return $translations;
     }
 
     private function loadModuleTranslations(string $moduleName): array
     {
         $locale = app()->getLocale();
 
-        $path = module_path(
-            $moduleName,
-            "resources/lang/{$locale}",
-        );
+        $path = module_path($moduleName, "resources/lang/{$locale}");
 
-        if (!File::isDirectory($path)) {
+        if (!File::isDirectory($path)){
             return [];
         }
 
         $translationFiles = [];
 
-        foreach (File::files($path) as $file) {
-            if ($file->getExtension() !== 'php') {
+        foreach (File::files($path) as $file){
+            if ($file->getExtension() !== 'php'){
                 continue;
             }
 
             $data = require $file->getRealPath();
 
-            if (!\is_array($data)) {
+            if (!is_array($data)){
                 continue;
             }
 

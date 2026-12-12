@@ -10,17 +10,15 @@ class SetApiLocale
     public function handle($request, Closure $next)
     {
         $supportedLocales = ['en', 'ru', 'de'];
-        $locale = $request->header('Accept-Language')
-            ? $request->getPreferredLanguage($supportedLocales)
-            : null;
+        $locale = $request->header('Accept-Language') ? $request->getPreferredLanguage($supportedLocales) : NULL;
 
-        if ($locale === null && $request->hasSession()) {
+        if ($locale === NULL && $request->hasSession()){
             $locale = $request->session()->get('locale');
         }
 
         $locale ??= config('app.locale');
 
-        if (in_array($locale, $supportedLocales, true)) {
+        if (in_array($locale, $supportedLocales, TRUE)){
             App::setLocale($locale);
         }
 

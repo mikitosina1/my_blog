@@ -19,13 +19,10 @@ readonly class UpdateProfileData
      * @param string|null $dateOfBirth The user's date of birth, if provided.
      * @param UploadedFile|null $profilePhoto The uploaded profile photo, if provided.
      */
-    public function __construct(
-        public string $name,
-        public ?string $lastname,
-        public string $email,
-        public ?string $dateOfBirth,
-        public ?UploadedFile $profilePhoto,
-    ) {}
+    public function __construct(public string $name, public ?string $lastname, public string $email,
+        public ?string $dateOfBirth, public ?UploadedFile $profilePhoto,)
+    {
+    }
 
     /**
      * Creates profile update data from a validated request.
@@ -35,12 +32,8 @@ readonly class UpdateProfileData
      */
     public static function fromRequest(ProfileUpdateRequest $request): self
     {
-        return new self(
-            name: $request->validated('name'),
-            lastname: $request->validated('lastname'),
-            email: $request->validated('email'),
-            dateOfBirth: $request->validated('date_of_birth'),
-            profilePhoto: $request->file('profile_photo'),
-        );
+        return new self(name: $request->validated('name'), lastname: $request->validated('lastname'),
+            email: $request->validated('email'), dateOfBirth: $request->validated('date_of_birth'),
+            profilePhoto: $request->file('profile_photo'),);
     }
 }

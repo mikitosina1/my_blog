@@ -16,13 +16,7 @@ class ProfileUpdateRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            'name' => ['required', 'string', 'max:255'],
-            'lastname' => ['nullable', 'string', 'max:250'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique(User::class)->ignore($this->user()->id)],
-            'date_of_birth' => ['nullable', 'date', 'before_or_equal:today'],
-            'profile_photo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif', 'max:2048'],
-        ];
+        return ['name' => ['required', 'string', 'max:255'], 'lastname' => ['nullable', 'string', 'max:250'], 'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique(User::class)->ignore($this->user()->id)], 'date_of_birth' => ['nullable', 'date', 'before_or_equal:today'], 'profile_photo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif', 'max:2048'],];
     }
 
     public function toData(): UpdateProfileData

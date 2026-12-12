@@ -5,8 +5,6 @@ namespace App\Services\Pdf;
 use App\Contracts\PdfServiceInterface;
 use App\Data\Pdf\GeneratePdfData;
 use App\Extensions\TCPDF_Extension_Resume;
-use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\View;
 
 /**
@@ -18,9 +16,8 @@ class ResumePdfService implements PdfServiceInterface
 {
     protected TCPDF_Extension_Resume $tcpdf;
 
-    public function __construct(
-        protected readonly TemporaryPdfImageStorage $temporaryImages,
-    ) {
+    public function __construct(protected readonly TemporaryPdfImageStorage $temporaryImages)
+    {
         $this->tcpdf = new TCPDF_Extension_Resume;
 
     }
@@ -32,16 +29,16 @@ class ResumePdfService implements PdfServiceInterface
      */
     public function generatePdf(GeneratePdfData $data): string
     {
-        try {
+        try{
             $this->setMainSettings();
             $this->tcpdf->AddPage();
             $this->tcpdf->setImageScale(1);
 
             $html = $this->generateHtml($data);
-            $this->tcpdf->writeHTML($html, true, false, true);
+            $this->tcpdf->writeHTML($html, TRUE, FALSE, TRUE);
 
-            return $this->tcpdf->Output(mb_strtolower($data->type).'.pdf', 'S');
-        } finally {
+            return $this->tcpdf->Output(mb_strtolower($data->type) . '.pdf', 'S');
+        } finally{
             $this->temporaryImages->cleanup();
         }
     }
@@ -65,9 +62,9 @@ class ResumePdfService implements PdfServiceInterface
         $this->tcpdf->SetMargins(0, 10, 0);
         $this->tcpdf->SetHeaderMargin(0);
         $this->tcpdf->SetFooterMargin(0);
-        $this->tcpdf->SetAutoPageBreak(true, 20);
+        $this->tcpdf->SetAutoPageBreak(TRUE, 20);
         $this->tcpdf->setImageScale(0);
-        $this->tcpdf->setPrintHeader(false);
+        $this->tcpdf->setPrintHeader(FALSE);
     }
 
     /**
@@ -79,7 +76,7 @@ class ResumePdfService implements PdfServiceInterface
      */
     private function generateHtml(GeneratePdfData $data): string
     {
-        return View::make('documents.'.mb_strtolower($data->type), $this->prepareData($data))->render();
+        return View::make('documents.' . mb_strtolower($data->type), $this->prepareData($data))->render();
     }
 
     /**
@@ -92,22 +89,7 @@ class ResumePdfService implements PdfServiceInterface
      */
     private function prepareData(GeneratePdfData $data): array
     {
-        return [
-            'type' => mb_strtolower($data->type),
-            'name' => $data->name,
-            'photo' => $this->temporaryImages->store($data->profilePhoto),
-            'additional' => $this->getAdditionalData($data->additional),
-            'phone' => $data->phone,
-            'email' => $data->email,
-            'country' => $data->country,
-            'city' => $data->city,
-            'address' => $data->address,
-            'zip' => $data->zip,
-            'skills' => $this->prepareSkills($data->skills),
-            'experience' => $data->experience,
-            'studying' => $data->studying,
-            'certificates' => $data->certificates,
-        ];
+        return ['type' => mb_strtolower($data->type), 'name' => $data->name, 'photo' => $this->temporaryImages->store($data->profilePhoto), 'additional' => $this->getAdditionalData($data->additional), 'phone' => $data->phone, 'email' => $data->email, 'country' => $data->country, 'city' => $data->city, 'address' => $data->address, 'zip' => $data->zip, 'skills' => $this->prepareSkills($data->skills), 'experience' => $data->experience, 'studying' => $data->studying, 'certificates' => $data->certificates,];
     }
 
     /**
@@ -115,14 +97,14 @@ class ResumePdfService implements PdfServiceInterface
      * -----------------------------------------------------------------------------------------------------------------
      * return to template additional data if it exists
      *
-     * @param  array  $additional  fields for additional connections name: data
+     * @param array $additional fields for additional connections name: data
      * @return array
      */
     private function getAdditionalData(array $additional = []): array
     {
         $additional_fields = [];
-        if ($additional) {
-            foreach ($additional as $addValue) {
+        if ($additional){
+            foreach ($additional as $addValue){
                 [$key, $value] = explode(':', $addValue, 2);
                 $additional_fields[$key] = $value;
             }
@@ -138,14 +120,11 @@ class ResumePdfService implements PdfServiceInterface
      */
     private function prepareSkills(?string $skills): array
     {
-        if ($skills === null || trim($skills) === '') {
+        if ($skills === NULL || trim($skills) === ''){
             return [];
         }
 
-        return array_values(array_filter(array_map(
-            trim(...),
-            explode(',', $skills)
-        )));
+        return array_values(array_filter(array_map(trim(...), explode(',', $skills))));
     }
 
     private function makeHeader(array $data): void

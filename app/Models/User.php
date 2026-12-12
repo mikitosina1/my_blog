@@ -41,40 +41,21 @@ class User extends Authenticatable implements MustVerifyEmail
      *
      * @var array<int, string>
      */
-    protected $fillable = [
-        'name',
-        'lastname',
-        'date_of_birth',
-        'email',
-        'email_verified_at',
-        'password',
-        'profile_photo',
-        'bio',
-        'role_id',
-        'ip_address',
-    ];
+    protected $fillable = ['name', 'lastname', 'date_of_birth', 'email', 'email_verified_at', 'password', 'profile_photo', 'bio', 'role_id', 'ip_address',];
 
     /**
      * The attributes that should be hidden for serialization.
      *
      * @var array<int, string>
      */
-    protected $hidden = [
-        'password',
-        'remember_token',
-        'visitor',
-    ];
+    protected $hidden = ['password', 'remember_token', 'visitor',];
 
     /**
      * The attributes that should be cast.
      *
      * @var array<string, string>
      */
-    protected $casts = [
-        'email_verified_at' => 'datetime',
-        'date_of_birth' => 'date:Y-m-d',
-        'password' => 'hashed',
-    ];
+    protected $casts = ['email_verified_at' => 'datetime', 'date_of_birth' => 'date:Y-m-d', 'password' => 'hashed',];
 
     protected $guarded = ['*', '\\', 'drop', '/', 'table'];
 
@@ -90,8 +71,6 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function profilePhotoUrl(): string
     {
-        return $this->profile_photo && $this->profile_photo !== 'defUser.jpg'
-            ? Storage::disk('public')->url('profile_photos/'.$this->profile_photo)
-            : URL::to('images/defUser.jpg');
+        return $this->profile_photo && $this->profile_photo !== 'defUser.jpg' ? Storage::disk('public')->url('profile_photos/' . $this->profile_photo) : URL::to('images/defUser.jpg');
     }
 }

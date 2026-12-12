@@ -6,24 +6,19 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * @method static self firstOrCreate(array $attributes = [], array $values = [])
- * @method static self where($column, $operator = null, $value = null, $boolean = 'and')
+ * @method static self where($column, $operator = NULL, $value = NULL, $boolean = 'and')
  */
 class ModuleSettings extends Model
 {
-    protected $fillable = [
-        'module_id',
-        'settings',
-    ];
-
-    protected function casts(): array
-    {
-        return [
-            'settings' => 'array',
-        ];
-    }
+    protected $fillable = ['module_id', 'settings',];
 
     public function getSettings(): array
     {
         return $this->settings;
+    }
+
+    protected function casts(): array
+    {
+        return ['settings' => 'array',];
     }
 }

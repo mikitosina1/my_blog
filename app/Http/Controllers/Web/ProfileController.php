@@ -18,26 +18,18 @@ class ProfileController extends Controller
      * @param UpdateProfileAction $action
      * @return RedirectResponse
      */
-    public function update(
-        ProfileUpdateRequest $request,
-        UpdateProfileAction $action,
-    ): RedirectResponse {
-        $action->execute(
-            $request->user(),
-            $request->toData(),
-        );
+    public function update(ProfileUpdateRequest $request, UpdateProfileAction $action): RedirectResponse
+    {
+        $action->execute($request->user(), $request->toData());
 
-        return to_route('old.profile.edit')
-            ->with('status', 'profile-updated');
+        return to_route('old.profile.edit')->with('status', 'profile-updated');
     }
 
     /**
      * Delete the user's account.
      */
-    public function destroy(
-        DeleteProfileRequest $request,
-        DeleteProfileAction $action,
-    ): RedirectResponse {
+    public function destroy(DeleteProfileRequest $request, DeleteProfileAction $action): RedirectResponse
+    {
         $action->execute($request->user());
 
         $request->session()->invalidate();

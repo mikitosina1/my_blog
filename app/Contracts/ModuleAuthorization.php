@@ -15,9 +15,5 @@ interface ModuleAuthorization
      * @param string $permission
      * @return bool
      */
-    public function allows(
-        User $user,
-        string $module,
-        string $permission,
-    ): bool;
+    public function allows(User $user, string $module, string $permission): bool;
 }
