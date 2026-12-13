@@ -1,12 +1,12 @@
 <?php
 
+use App\Actions\Profile\DeleteProfileAction;
 use App\Http\Controllers\Api\V1\AppBootstrapController;
 use App\Http\Controllers\Api\V1\Auth\CurrentUserController;
-use App\Http\Controllers\Api\V1\Auth\SessionController;
-use App\Http\Controllers\Api\V1\Auth\RegistrationController;
 use App\Http\Controllers\Api\V1\Auth\ProfileController;
+use App\Http\Controllers\Api\V1\Auth\RegistrationController;
+use App\Http\Controllers\Api\V1\Auth\SessionController;
 use App\Http\Requests\Auth\DeleteProfileRequest;
-use App\Actions\Profile\DeleteProfileAction;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')

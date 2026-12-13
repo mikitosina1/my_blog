@@ -21,7 +21,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::view('/profile', 'react')->name('profile.edit');
 
-    Route::get('/old/profile', fn () => view('profile.edit', ['user' => request()->user()]))
+    Route::get('/old/profile', fn() => view('profile.edit', ['user' => request()->user()]))
         ->name('old.profile.edit');
 
     Route::patch('/old/profile', [ProfileController::class, 'update'])
