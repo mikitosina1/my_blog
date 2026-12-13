@@ -15,7 +15,7 @@ class IsAdmin
     /**
      * Handle an incoming request.
      *
-     * @param Closure(Request): (Response) $next
+     * @param  Closure(Request): (Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
     {
@@ -23,7 +23,7 @@ class IsAdmin
         $user = Auth::user();
         $role = new Role;
 
-        if (!$user || $role->getRoleTitle($user->role_id) != UserRole::Admin->value){
+        if (!$user || $role->getRoleTitle($user->role_id) != UserRole::Admin->value) {
             abort(403, 'Access denied');
         }
 

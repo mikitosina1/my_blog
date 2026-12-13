@@ -10,9 +10,10 @@ use App\Models\User;
 interface ModuleAuthorization
 {
     /**
-     * @param User $user
-     * @param string $module
-     * @param string $permission
+     * @param  User  $user
+     * @param  string  $module
+     * @param  string  $permission
+     *
      * @return bool
      */
     public function allows(User $user, string $module, string $permission): bool;

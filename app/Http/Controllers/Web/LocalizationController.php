@@ -19,7 +19,7 @@ class LocalizationController extends Controller
 
         $redirect = $request->query('redirect');
 
-        if (is_string($redirect) && str_starts_with($redirect, '/') && !str_starts_with($redirect, '//')){
+        if (is_string($redirect) && str_starts_with($redirect, '/') && !str_starts_with($redirect, '//')) {
             return redirect()->to($redirect);
         }
 

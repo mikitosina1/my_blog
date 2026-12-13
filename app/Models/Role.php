@@ -21,8 +21,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @method static Role|null find(int $id, array $columns = ['*']) find by ID
  * @method static Role|null findOrFail(int $id, array $columns = ['*']) find by ID or throw exception
  * @method static Role|null first(array $columns = ['*']) get first record
- * @method static Role|null firstWhere(string $column, string $operator = NULL, mixed $value = NULL, string $boolean = 'and') find by column
- * @method static Builder where(string $column, string $operator = NULL, mixed $value = NULL, string $boolean = 'and') add where condition
+ * @method static Role|null firstWhere(string $column, string $operator = null, mixed $value = null, string $boolean =
+ *     'and') find by column
+ * @method static Builder where(string $column, string $operator = null, mixed $value = null, string $boolean = 'and')
+ *     add where condition
  */
 class Role extends Model
 {

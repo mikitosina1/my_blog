@@ -16,7 +16,8 @@ interface PdfServiceInterface
      * -----------------------------------------------------------------------------------------------------------------
      * Main function PDF generator
      *
-     * @param GeneratePdfData $data
+     * @param  GeneratePdfData  $data
+     *
      * @return string
      */
     public function generatePdf(GeneratePdfData $data): string;

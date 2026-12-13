@@ -15,6 +15,15 @@ class UserResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
-        return ['id' => $this->id, 'name' => $this->name, 'lastname' => $this->lastname, 'date_of_birth' => $this->date_of_birth?->toDateString(), 'email' => $this->email, 'email_verified' => $this->hasVerifiedEmail(), 'role' => $this->role?->title, 'profile_photo' => $this->profilePhotoUrl(),];
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'lastname' => $this->lastname,
+            'date_of_birth' => $this->date_of_birth?->toDateString(),
+            'email' => $this->email,
+            'email_verified' => $this->hasVerifiedEmail(),
+            'role' => $this->role?->title,
+            'profile_photo' => $this->profilePhotoUrl(),
+        ];
     }
 }

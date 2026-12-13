@@ -15,8 +15,9 @@ class ProfileController extends Controller
     /**
      * Updates the authenticated user's profile.
      *
-     * @param ProfileUpdateRequest $request The validated profile update request.
-     * @param UpdateProfileAction $action The action that applies the profile changes.
+     * @param  ProfileUpdateRequest  $request  The validated profile update request.
+     * @param  UpdateProfileAction  $action  The action that applies the profile changes.
+     *
      * @return UserResource The updated user resource.
      */
     public function update(ProfileUpdateRequest $request, UpdateProfileAction $action): UserResource

@@ -13,7 +13,7 @@ final class ModulePermissionService
     {
         $class = $this->resolveClass($moduleName);
 
-        if ($class === NULL){
+        if ($class === null) {
             return [];
         }
 
@@ -27,12 +27,12 @@ final class ModulePermissionService
     {
         $class = sprintf('Modules\\%s\\App\\Permissions\\%sPermissions', $moduleName, $moduleName);
 
-        if (!class_exists($class)){
-            return NULL;
+        if (!class_exists($class)) {
+            return null;
         }
 
-        if (!is_subclass_of($class, ModulePermissions::class)){
-            return NULL;
+        if (!is_subclass_of($class, ModulePermissions::class)) {
+            return null;
         }
 
         return $class;
@@ -45,7 +45,7 @@ final class ModulePermissionService
     {
         $class = $this->resolveClass($moduleName);
 
-        if ($class === NULL){
+        if ($class === null) {
             return [];
         }
 

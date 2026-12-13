@@ -18,8 +18,9 @@ class RegistrationController extends Controller
     /**
      * Registers and signs in a new user.
      *
-     * @param StoreUserRequest $request The validated registration request.
-     * @param UserService $userService The service used to create the user.
+     * @param  StoreUserRequest  $request  The validated registration request.
+     * @param  UserService  $userService  The service used to create the user.
+     *
      * @return JsonResponse The created user's resource with HTTP status 201.
      */
     public function store(StoreUserRequest $request, UserService $userService): JsonResponse

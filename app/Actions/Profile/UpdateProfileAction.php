@@ -16,24 +16,24 @@ class UpdateProfileAction
         $user->email = $data->email;
         $user->date_of_birth = $data->dateOfBirth;
 
-        $oldPhoto = NULL;
+        $oldPhoto = null;
 
-        if ($data->profilePhoto !== NULL){
-            $filename = Str::random(40) . '.' . $data->profilePhoto->extension();
+        if ($data->profilePhoto !== null) {
+            $filename = Str::random(40).'.'.$data->profilePhoto->extension();
             $data->profilePhoto->storeAs('profile_photos', $filename, 'public');
 
             $oldPhoto = $user->profile_photo;
             $user->profile_photo = $filename;
         }
 
-        if ($user->isDirty('email')){
-            $user->email_verified_at = NULL;
+        if ($user->isDirty('email')) {
+            $user->email_verified_at = null;
         }
 
         $user->save();
 
-        if ($oldPhoto && $oldPhoto !== 'defUser.jpg'){
-            Storage::disk('public')->delete('profile_photos/' . $oldPhoto);
+        if ($oldPhoto && $oldPhoto !== 'defUser.jpg') {
+            Storage::disk('public')->delete('profile_photos/'.$oldPhoto);
         }
     }
 }

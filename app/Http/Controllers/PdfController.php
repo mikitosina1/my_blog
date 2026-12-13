@@ -27,9 +27,9 @@ class PdfController extends Controller
      * @see ExperiencePdfService
      * @see ResumePdfService
      */
-    public function generatePdf(Request $request): Application|Response|\Illuminate\Contracts\Foundation\Application|ResponseFactory
-    {
-        $pdfService = app()->make('App\\Services\\' . $request->input('type') . 'PdfService');
+    public function generatePdf(Request $request
+    ): Application|Response|\Illuminate\Contracts\Foundation\Application|ResponseFactory {
+        $pdfService = app()->make('App\\Services\\'.$request->input('type').'PdfService');
         $pdfContent = $pdfService->generatePdf($request);
 
         return response($pdfContent)->header('Content-Type', 'application/pdf');

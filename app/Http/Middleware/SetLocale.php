@@ -11,14 +11,14 @@ class SetLocale
     {
         $supportedLocales = ['en', 'ru', 'de'];
 
-        if (!$request->session()->has('locale')){
+        if (!$request->session()->has('locale')) {
             $preferredLocale = $request->getPreferredLanguage($supportedLocales);
             $request->session()->put('locale', $preferredLocale);
         }
 
         $locale = $request->session()->get('locale');
 
-        if (in_array($locale, $supportedLocales, TRUE)){
+        if (in_array($locale, $supportedLocales, true)) {
             App::setLocale($locale);
         }
 

@@ -14,8 +14,9 @@ class ProfileController extends Controller
     /**
      * Update the user's profile information.
      *
-     * @param ProfileUpdateRequest $request
-     * @param UpdateProfileAction $action
+     * @param  ProfileUpdateRequest  $request
+     * @param  UpdateProfileAction  $action
+     *
      * @return RedirectResponse
      */
     public function update(ProfileUpdateRequest $request, UpdateProfileAction $action): RedirectResponse

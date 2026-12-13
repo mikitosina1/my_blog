@@ -15,14 +15,17 @@ class GeneratePdfController extends Controller
     }
 
     /**
-     * @param GeneratePdfRequest $request
+     * @param  GeneratePdfRequest  $request
+     *
      * @return Response
      */
     public function __invoke(GeneratePdfRequest $request): Response
     {
         $pdf = $this->action->execute(GeneratePdfData::fromRequest($request));
 
-        return response($pdf)->header('Content-Type', 'application/pdf')->header('Content-Disposition',
-                'inline; filename="resume.pdf"');
+        return response($pdf)->header('Content-Type', 'application/pdf')->header(
+            'Content-Disposition',
+            'inline; filename="resume.pdf"'
+        );
     }
 }

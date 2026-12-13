@@ -14,6 +14,6 @@ final readonly class ModulePermissionStorageService implements ModulePermissionS
     {
         $settings = $this->settings->get($module)->getSettings();
 
-        return (bool)($settings['permissions'][(string)$roleId][$permission] ?? FALSE);
+        return (bool)($settings['permissions'][(string)$roleId][$permission] ?? false);
     }
 }

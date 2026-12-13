@@ -13,19 +13,20 @@ final readonly class ModuleSettingsInitializer
     }
 
     /**
-     * @param string $moduleName
-     * @param string $moduleId
+     * @param  string  $moduleName
+     * @param  string  $moduleId
+     *
      * @return ModuleSettings|null
      */
     public function initialize(string $moduleName, string $moduleId): ?ModuleSettings
     {
-        if (!Schema::hasTable('roles') || !Schema::hasTable('module_settings')){
-            return NULL;
+        if (!Schema::hasTable('roles') || !Schema::hasTable('module_settings')) {
+            return null;
         }
 
         $availablePermissions = $this->permissions->get($moduleName);
 
-        if ($availablePermissions === []){
+        if ($availablePermissions === []) {
             return $this->settings->get($moduleId);
         }
 
@@ -36,7 +37,7 @@ final readonly class ModuleSettingsInitializer
 
         $mergedPermissions = $this->mergePermissions($current['permissions'] ?? [], $defaults, $availablePermissions);
 
-        if (($current['permissions'] ?? []) === $mergedPermissions){
+        if (($current['permissions'] ?? []) === $mergedPermissions) {
             return $moduleSettings;
         }
 
@@ -48,26 +49,29 @@ final readonly class ModuleSettingsInitializer
     }
 
     /**
-     * @param array<int|string, array<string, bool>> $defaults
-     * @param array<string> $availablePermissions
+     * @param  array<int|string, array<string, bool>>  $defaults
+     * @param  array<string>  $availablePermissions
+     *
      * @return array<string, array<string, bool>>
      */
     private function normalizeDefaults(array $defaults, array $availablePermissions): array
     {
-        $roleIdsByTitle = Role::query()->pluck('id', 'title')->mapWithKeys(fn($id,
-                string $title) => [$title => (string)$id])->all();
+        $roleIdsByTitle = Role::query()->pluck('id', 'title')->mapWithKeys(fn(
+            $id,
+            string $title
+        ) => [$title => (string)$id])->all();
 
         $normalized = [];
 
-        foreach ($defaults as $role => $rolePermissions){
-            $roleId = is_numeric($role) ? (string)$role : ($roleIdsByTitle[$role] ?? NULL);
+        foreach ($defaults as $role => $rolePermissions) {
+            $roleId = is_numeric($role) ? (string)$role : ($roleIdsByTitle[$role] ?? null);
 
-            if ($roleId === NULL || $roleId === '0'){
+            if ($roleId === null || $roleId === '0') {
                 continue;
             }
 
-            foreach ($availablePermissions as $permission){
-                $normalized[$roleId][$permission] = (bool)($rolePermissions[$permission] ?? FALSE);
+            foreach ($availablePermissions as $permission) {
+                $normalized[$roleId][$permission] = (bool)($rolePermissions[$permission] ?? false);
             }
         }
 
@@ -75,17 +79,18 @@ final readonly class ModuleSettingsInitializer
     }
 
     /**
-     * @param array<string, array<string, bool>> $current
-     * @param array<string, array<string, bool>> $defaults
-     * @param array<string> $availablePermissions
+     * @param  array<string, array<string, bool>>  $current
+     * @param  array<string, array<string, bool>>  $defaults
+     * @param  array<string>  $availablePermissions
+     *
      * @return array<string, array<string, bool>>
      */
     private function mergePermissions(array $current, array $defaults, array $availablePermissions): array
     {
-        foreach ($defaults as $roleId => $rolePermissions){
-            foreach ($availablePermissions as $permission){
-                if (!array_key_exists($permission, $current[$roleId] ?? [])){
-                    $current[$roleId][$permission] = $rolePermissions[$permission] ?? FALSE;
+        foreach ($defaults as $roleId => $rolePermissions) {
+            foreach ($availablePermissions as $permission) {
+                if (!array_key_exists($permission, $current[$roleId] ?? [])) {
+                    $current[$roleId][$permission] = $rolePermissions[$permission] ?? false;
                 }
             }
         }

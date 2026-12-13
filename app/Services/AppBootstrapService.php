@@ -5,6 +5,7 @@ namespace App\Services;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Support\Facades\File;
 use JsonException;
+
 use function is_array;
 
 class AppBootstrapService
@@ -15,20 +16,23 @@ class AppBootstrapService
      */
     public function get(): array
     {
-        return ['locale' => app()->getLocale(), 'enabledModules' => $this->getEnabledModuleAliases(),
+        return [
+            'locale' => app()->getLocale(),
+            'enabledModules' => $this->getEnabledModuleAliases(),
 
             'translations' => ['core' => $this->getCoreTranslations(),],
 
-            'modules' => $this->getModuleTranslations(),];
+            'modules' => $this->getModuleTranslations(),
+        ];
     }
 
     private function getEnabledModuleAliases(): array
     {
         $aliases = [];
 
-        foreach ($this->getEnabledModules() as $moduleName){
+        foreach ($this->getEnabledModules() as $moduleName) {
             $module = $this->getModuleDefinition($moduleName);
-            if (isset($module['alias']) && is_string($module['alias'])){
+            if (isset($module['alias']) && is_string($module['alias'])) {
                 $aliases[] = $module['alias'];
             }
         }
@@ -44,11 +48,11 @@ class AppBootstrapService
     {
         $path = base_path('modules_statuses.json');
 
-        if (!File::exists($path)){
+        if (!File::exists($path)) {
             return [];
         }
 
-        $statuses = json_decode(File::get($path), TRUE, flags: JSON_THROW_ON_ERROR);
+        $statuses = json_decode(File::get($path), true, flags: JSON_THROW_ON_ERROR);
 
         return array_keys(array_filter($statuses, static fn(bool $enabled): bool => $enabled));
     }
@@ -61,18 +65,27 @@ class AppBootstrapService
     {
         $path = module_path($moduleName, 'module.json');
 
-        if (!File::exists($path)){
-            return NULL;
+        if (!File::exists($path)) {
+            return null;
         }
 
-        $module = json_decode(File::get($path), TRUE, flags: JSON_THROW_ON_ERROR);
+        $module = json_decode(File::get($path), true, flags: JSON_THROW_ON_ERROR);
 
-        return is_array($module) ? $module : NULL;
+        return is_array($module) ? $module : null;
     }
 
     private function getCoreTranslations(): array
     {
-        return ['aside' => trans('aside'), 'home' => trans('home'), 'about' => trans('about'), 'basic' => trans('basic'), 'user_cloud' => trans('user_cloud'), 'auth' => trans('auth'), 'register' => trans('register'), 'errors' => trans('errors'),];
+        return [
+            'aside' => trans('aside'),
+            'home' => trans('home'),
+            'about' => trans('about'),
+            'basic' => trans('basic'),
+            'user_cloud' => trans('user_cloud'),
+            'auth' => trans('auth'),
+            'register' => trans('register'),
+            'errors' => trans('errors'),
+        ];
     }
 
     /**
@@ -83,16 +96,16 @@ class AppBootstrapService
     {
         $translations = [];
 
-        foreach ($this->getEnabledModules() as $moduleName){
+        foreach ($this->getEnabledModules() as $moduleName) {
             $module = $this->getModuleDefinition($moduleName);
 
-            if ($module === NULL){
+            if ($module === null) {
                 continue;
             }
 
             $moduleTranslations = $this->loadModuleTranslations($moduleName);
 
-            if ($moduleTranslations === []){
+            if ($moduleTranslations === []) {
                 continue;
             }
 
@@ -108,20 +121,20 @@ class AppBootstrapService
 
         $path = module_path($moduleName, "resources/lang/{$locale}");
 
-        if (!File::isDirectory($path)){
+        if (!File::isDirectory($path)) {
             return [];
         }
 
         $translationFiles = [];
 
-        foreach (File::files($path) as $file){
-            if ($file->getExtension() !== 'php'){
+        foreach (File::files($path) as $file) {
+            if ($file->getExtension() !== 'php') {
                 continue;
             }
 
             $data = require $file->getRealPath();
 
-            if (!is_array($data)){
+            if (!is_array($data)) {
                 continue;
             }
 

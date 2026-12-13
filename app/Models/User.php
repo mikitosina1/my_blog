@@ -41,7 +41,18 @@ class User extends Authenticatable implements MustVerifyEmail
      *
      * @var array<int, string>
      */
-    protected $fillable = ['name', 'lastname', 'date_of_birth', 'email', 'email_verified_at', 'password', 'profile_photo', 'bio', 'role_id', 'ip_address',];
+    protected $fillable = [
+        'name',
+        'lastname',
+        'date_of_birth',
+        'email',
+        'email_verified_at',
+        'password',
+        'profile_photo',
+        'bio',
+        'role_id',
+        'ip_address',
+    ];
 
     /**
      * The attributes that should be hidden for serialization.
@@ -71,6 +82,8 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function profilePhotoUrl(): string
     {
-        return $this->profile_photo && $this->profile_photo !== 'defUser.jpg' ? Storage::disk('public')->url('profile_photos/' . $this->profile_photo) : URL::to('images/defUser.jpg');
+        return $this->profile_photo && $this->profile_photo !== 'defUser.jpg' ? Storage::disk('public')->url(
+            'profile_photos/'.$this->profile_photo
+        ) : URL::to('images/defUser.jpg');
     }
 }

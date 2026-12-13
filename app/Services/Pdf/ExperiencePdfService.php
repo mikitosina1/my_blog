@@ -21,6 +21,6 @@ class ExperiencePdfService implements PdfServiceInterface
         $this->tcpdf->SetFont('times', 'B', 16);
         $this->tcpdf->Cell(40, 10, $data->type);
 
-        return $this->tcpdf->Output($data->type . '.pdf', 'S'); // I to S
+        return $this->tcpdf->Output($data->type.'.pdf', 'S'); // I to S
     }
 }

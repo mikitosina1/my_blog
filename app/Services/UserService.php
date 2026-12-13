@@ -27,9 +27,9 @@ class UserService
      */
     private function handleProfilePhoto(StoreUserRequest $request): string
     {
-        if ($request->hasFile('profile_photo')){
+        if ($request->hasFile('profile_photo')) {
             $photo = $request->file('profile_photo');
-            $filename = Str::random(40) . '.' . $photo->getClientOriginalExtension();
+            $filename = Str::random(40).'.'.$photo->getClientOriginalExtension();
             $photo->storeAs('profile_photos', $filename, 'public');
 
             return $filename;
@@ -43,6 +43,16 @@ class UserService
      */
     private function prepareUserData(array $validatedData, string $photo): array
     {
-        return ['name' => $validatedData['name'], 'lastname' => $validatedData['lastname'] ?? '', 'date_of_birth' => $validatedData['date_of_birth'] ?? NULL, 'email' => $validatedData['email'], 'email_verified_at' => NULL, 'password' => bcrypt($validatedData['password']), 'profile_photo' => $photo, 'bio' => $validatedData['bio'] ?? '', 'ip_address' => request()->ip(),];
+        return [
+            'name' => $validatedData['name'],
+            'lastname' => $validatedData['lastname'] ?? '',
+            'date_of_birth' => $validatedData['date_of_birth'] ?? null,
+            'email' => $validatedData['email'],
+            'email_verified_at' => null,
+            'password' => bcrypt($validatedData['password']),
+            'profile_photo' => $photo,
+            'bio' => $validatedData['bio'] ?? '',
+            'ip_address' => request()->ip(),
+        ];
     }
 }
