@@ -19,8 +19,10 @@ class ProfileController extends Controller
      *
      * @return RedirectResponse
      */
-    public function update(ProfileUpdateRequest $request, UpdateProfileAction $action): RedirectResponse
-    {
+    public function update(
+        ProfileUpdateRequest $request,
+        UpdateProfileAction $action
+    ): RedirectResponse {
         $action->execute($request->user(), $request->toData());
 
         return to_route('old.profile.edit')->with('status', 'profile-updated');
@@ -29,8 +31,10 @@ class ProfileController extends Controller
     /**
      * Delete the user's account.
      */
-    public function destroy(DeleteProfileRequest $request, DeleteProfileAction $action): RedirectResponse
-    {
+    public function destroy(
+        DeleteProfileRequest $request,
+        DeleteProfileAction $action
+    ): RedirectResponse {
         $action->execute($request->user());
 
         $request->session()->invalidate();

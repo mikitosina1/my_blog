@@ -12,16 +12,11 @@ use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
-    Route::get('old/register', [RegisteredUserController::class, 'create'])
-        ->name('old.register');
 
     Route::view('register', 'react')
         ->name('register');
 
     Route::post('register', [RegisteredUserController::class, 'store']);
-
-    Route::get('old/login', [AuthenticatedSessionController::class, 'create'])
-        ->name('old.login');
 
     Route::view('login', 'react')
         ->name('login');

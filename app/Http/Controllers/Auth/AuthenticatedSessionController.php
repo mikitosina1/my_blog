@@ -27,8 +27,9 @@ class AuthenticatedSessionController extends Controller
      *
      * @throws ValidationException
      */
-    public function store(LoginRequest $request): RedirectResponse
-    {
+    public function store(
+        LoginRequest $request
+    ): RedirectResponse {
         $request->authenticate();
 
         $request->session()->regenerate();
@@ -45,8 +46,9 @@ class AuthenticatedSessionController extends Controller
      *
      * @throws ValidationException
      */
-    public function destroy(Request $request): RedirectResponse
-    {
+    public function destroy(
+        Request $request
+    ): RedirectResponse {
         Auth::guard('web')->logout();
 
         $request->session()->invalidate();

@@ -17,28 +17,28 @@ class RouteServiceProvider extends ServiceProvider
      *
      * @var string
      */
-    public const DASHBOARD = '/dashboard';
+    public const string DASHBOARD = '/dashboard';
 
     /**
      * The path to application's "home" route.
      *
      * @var string
      */
-    public const HOME = '/';
+    public const string HOME = '/';
 
     /**
      * The path to application's "about" route.
      *
      * @var string
      */
-    public const ABOUT = '/about';
+    public const string ABOUT = '/about';
 
     /**
      * Define your route model bindings, pattern filters, and other route configuration.
      */
     public function boot(): void
     {
-        RateLimiter::for('api', function (Request $request) {
+        RateLimiter::for('api', static function (Request $request) {
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });
 

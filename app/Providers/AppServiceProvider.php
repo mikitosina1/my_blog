@@ -25,6 +25,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        if (! defined('K_PATH_FONTS')) {
+            define(
+                'K_PATH_FONTS',
+                base_path('vendor/tecnickcom/tc-lib-pdf-font/target/fonts/custom')
+            );
+        }
     }
 }

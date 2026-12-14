@@ -9,17 +9,18 @@ use Illuminate\Http\Request;
 
 class LocalizationController extends Controller
 {
-    public function __construct(private readonly SwitchLocaleAction $action)
-    {
-    }
+    public function __construct(
+        private readonly SwitchLocaleAction $action
+    ) {}
 
-    public function switch(Request $request, string $locale): RedirectResponse
-    {
+    public function switch(
+        Request $request, string $locale
+    ): RedirectResponse {
         $this->action->execute($request, $locale);
 
         $redirect = $request->query('redirect');
 
-        if (is_string($redirect) && str_starts_with($redirect, '/') && !str_starts_with($redirect, '//')) {
+        if (\is_string($redirect) && str_starts_with($redirect, '/') && ! str_starts_with($redirect, '//')) {
             return redirect()->to($redirect);
         }
 

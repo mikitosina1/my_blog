@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/websockets-test', function () {
+Route::get('/websockets-test', static function () {
     return response()->json([
         'pusher_config' => [
             'key' => config('broadcasting.connections.pusher.key'),
