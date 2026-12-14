@@ -12,12 +12,10 @@ async function getConfig() {
         // css
         'resources/css/app.css',
         'resources/css/resume.css',
-        'resources/css/dashboard.css',
 
         // js
         'resources/js/app.js',
         'resources/js/pages/resume.js',
-        'resources/js/pages/dashboard.js',
 
         // react
         'resources/ts/app/main.tsx',
