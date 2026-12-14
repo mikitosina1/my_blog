@@ -7,12 +7,18 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * UserResource
+ * Transforms a user model into the public API representation.
  *
  * @mixin User
  */
 class UserResource extends JsonResource
 {
+    /**
+     * Converts the user model into its JSON-serializable fields.
+     *
+     * @param  Request  $request  The request currently being handled.
+     * @return array<string, mixed> The user data exposed by the API.
+     */
     public function toArray(Request $request): array
     {
         return [

@@ -11,16 +11,16 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
 /**
- * PdfController
- * ---------------------------------------------------------------------------------------------------------------------
- * Controls basics to call correct Service and send correct data
+ * Handles PDF generation requests using the selected PDF service.
  */
 class PdfController extends Controller
 {
     /**
-     * generatePdf
-     * -----------------------------------------------------------------------------------------------------------------
-     * Main function, address request to correct class, which return correct pdf class from app/Services
+     * Resolves the PDF service based on the request type and returns its document.
+     *
+     * @param  Request  $request  The request containing the PDF type and generation data.
+     * @return Application|Response|\Illuminate\Contracts\Foundation\Application|ResponseFactory
+     *         The generated PDF response.
      *
      * @throws BindingResolutionException
      *

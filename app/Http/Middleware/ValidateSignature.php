@@ -4,6 +4,9 @@ namespace App\Http\Middleware;
 
 use Illuminate\Routing\Middleware\ValidateSignature as Middleware;
 
+/**
+ * Validates signed URLs, with optional query parameters excluded from the signature.
+ */
 class ValidateSignature extends Middleware
 {
     /**

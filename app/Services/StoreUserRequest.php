@@ -8,13 +8,14 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules;
 
 /**
- * StoreUserRequest
- * Class for validating user data
+ * Validates data submitted during user registration.
  */
 class StoreUserRequest extends FormRequest
 {
     /**
-     * Determine if the user is authorized to make this request.
+     * Determines whether the user is authorized to submit a registration request.
+     *
+     * @return bool Always true; access checks are handled outside this request.
      */
     public function authorize(): bool
     {
@@ -22,9 +23,9 @@ class StoreUserRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
+     * Returns the validation rules for registration fields, including the password and profile photo.
      *
-     * @return array<string, ValidationRule|array|string>
+     * @return array<string, ValidationRule|array|string> Validation rules keyed by field name.
      */
     public function rules(): array
     {

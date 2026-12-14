@@ -4,10 +4,16 @@ namespace App\Services;
 
 use App\Contracts\ModulePermissions;
 
+/**
+ * Resolves module permission classes and retrieves their permissions and defaults.
+ */
 final class ModulePermissionService
 {
     /**
-     * @return array<string>
+     * Returns the permissions declared by a module.
+     *
+     * @param  string  $moduleName  The module name.
+     * @return array<int, string> The permissions, or an empty array if no permission class is found.
      */
     public function get(
         string $moduleName
@@ -22,7 +28,10 @@ final class ModulePermissionService
     }
 
     /**
-     * @return class-string<ModulePermissions>|null
+     * Resolves and validates the module's permission class.
+     *
+     * @param  string  $moduleName  The module name used to build the class name.
+     * @return class-string<ModulePermissions>|null The valid permission class name, or null.
      */
     private function resolveClass(
         string $moduleName
@@ -41,7 +50,11 @@ final class ModulePermissionService
     }
 
     /**
-     * @return array<int|string, array<string, bool>>
+     * Returns the module's default permissions for roles.
+     *
+     * @param  string  $moduleName  The module name.
+     * @return array<int|string, array<string, bool>> Default permissions, or an empty array if no
+     *                                                permission class is found.
      */
     public function getDefaults(
         string $moduleName

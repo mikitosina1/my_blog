@@ -7,8 +7,18 @@ use App\Models\User;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
+/**
+ * Applies validated profile changes to a user account.
+ */
 class UpdateProfileAction
 {
+    /**
+     * Updates profile fields, handles a replacement photo, and clears stale email verification.
+     *
+     * @param  User  $user  The user whose profile is being updated.
+     * @param  UpdateProfileData  $data  The validated profile data to apply.
+     * @return void
+     */
     public function execute(User $user, UpdateProfileData $data): void
     {
         $user->name = $data->name;

@@ -8,10 +8,15 @@ use App\Services\ModuleAuthorizationService;
 use App\Services\ModulePermissionStorageService;
 use Illuminate\Support\ServiceProvider;
 
+/**
+ * Registers application-wide services and initializes shared configuration.
+ */
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * Registers application service bindings in the container.
+     *
+     * @return void
      */
     public function register(): void
     {
@@ -21,12 +26,14 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Bootstrap any application services.
+     * Defines configuration required by application services.
+     *
+     * @return void
      */
     public function boot(): void
     {
-        if (! defined('K_PATH_FONTS')) {
-            define(
+        if (! \defined('K_PATH_FONTS')) {
+            \define(
                 'K_PATH_FONTS',
                 base_path('vendor/tecnickcom/tc-lib-pdf-font/target/fonts/custom')
             );

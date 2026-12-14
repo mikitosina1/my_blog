@@ -4,6 +4,9 @@ namespace App\Http\Middleware;
 
 use Illuminate\Foundation\Http\Middleware\TrimStrings as Middleware;
 
+/**
+ * Trims whitespace from request input except for explicitly excluded fields.
+ */
 class TrimStrings extends Middleware
 {
     /**

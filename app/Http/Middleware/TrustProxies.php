@@ -5,6 +5,9 @@ namespace App\Http\Middleware;
 use Illuminate\Http\Middleware\TrustProxies as Middleware;
 use Illuminate\Http\Request;
 
+/**
+ * Configures trusted proxies and forwarded headers for the application.
+ */
 class TrustProxies extends Middleware
 {
     /**

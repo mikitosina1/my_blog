@@ -8,10 +8,16 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+/**
+ * Displays the email verification prompt when the user's address is unverified.
+ */
 class EmailVerificationPromptController extends Controller
 {
     /**
-     * Display the email verification prompt.
+     * Redirects verified users or renders the verification prompt.
+     *
+     * @param  Request  $request  The current authenticated HTTP request.
+     * @return RedirectResponse|View The destination response or verification prompt.
      */
     public function __invoke(
         Request $request

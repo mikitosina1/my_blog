@@ -8,10 +8,16 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
 
+/**
+ * Updates the password of the currently authenticated user.
+ */
 class PasswordController extends Controller
 {
     /**
-     * Update the user's password.
+     * Validates the current password and saves the replacement password.
+     *
+     * @param  Request  $request  The request containing the current and new passwords.
+     * @return RedirectResponse Redirects back with the update status.
      */
     public function update(Request $request): RedirectResponse
     {

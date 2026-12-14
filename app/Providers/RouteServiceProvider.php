@@ -8,6 +8,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 
+/**
+ * Configures application routes and API request rate limiting.
+ */
 class RouteServiceProvider extends ServiceProvider
 {
     /**
@@ -25,7 +28,9 @@ class RouteServiceProvider extends ServiceProvider
     public const string ABOUT = '/about';
 
     /**
-     * Define your route model bindings, pattern filters, and other route configuration.
+     * Configures API rate limiting and registers the web and API route groups.
+     *
+     * @return void
      */
     public function boot(): void
     {

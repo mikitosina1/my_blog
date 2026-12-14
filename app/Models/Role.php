@@ -9,22 +9,18 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Class Role
+ * Represents a user role and its associated permissions.
  *
- * Main Role class definition
+ * @property int $id The role identifier.
+ * @property string $title The role title.
+ * @property string $created_at The creation timestamp.
+ * @property string $updated_at The last update timestamp.
  *
- * @property int $id basic role id
- * @property string $title role title
- * @property string $created_at when created
- * @property string $updated_at when updated
- *
- * @method static Role|null find(int $id, array $columns = ['*']) find by ID
- * @method static Role|null findOrFail(int $id, array $columns = ['*']) find by ID or throw exception
- * @method static Role|null first(array $columns = ['*']) get first record
- * @method static Role|null firstWhere(string $column, string $operator = null, mixed $value = null, string $boolean =
- *     'and') find by column
- * @method static Builder where(string $column, string $operator = null, mixed $value = null, string $boolean = 'and')
- *     add where condition
+ * @method static Role|null find(int $id, array $columns = ['*']) Find a role by its identifier.
+ * @method static Role|null findOrFail(int $id, array $columns = ['*']) Find a role by ID or throw an exception.
+ * @method static Role|null first(array $columns = ['*']) Retrieve the first role.
+ * @method static Role|null firstWhere(string $column, string $operator = null, mixed $value = null, string $boolean = 'and') Find a role by a column value.
+ * @method static Builder where(string $column, string $operator = null, mixed $value = null, string $boolean = 'and') Add a where condition to the role query.
  */
 class Role extends Model
 {
@@ -34,17 +30,16 @@ class Role extends Model
 
     public const string USER = 'user';
 
-    /* @var string $table table title */
+    /** @var string The database table used by this model. */
     protected $table = 'roles';
 
-    /* @var array $fillable fillable fields in a table */
+    /** @var array<int, string> Attributes allowed for mass assignment. */
     protected $fillable = ['title',];
 
     /**
-     * permissions
-     * get all permissions with this role
+     * Defines the many-to-many relationship between this role and permissions.
      *
-     * @return BelongsToMany in connection with permissions
+     * @return BelongsToMany The permissions assigned to this role.
      */
     public function permissions(): BelongsToMany
     {
@@ -52,10 +47,9 @@ class Role extends Model
     }
 
     /**
-     * users
-     * get all users with this role
+     * Defines the one-to-many relationship between this role and users.
      *
-     * @return HasMany in connection with users
+     * @return HasMany The users assigned to this role.
      */
     public function users(): HasMany
     {
@@ -63,15 +57,21 @@ class Role extends Model
     }
 
     /**
-     * getRoleTitle
+     * Looks up and returns the title of a role by its identifier.
      *
-     * Return role title by ID
+     * @param  int  $role_id  The role identifier.
+     * @return string The role title.
      */
     public function getRoleTitle(int $role_id): string
     {
         return self::find($role_id)->title;
     }
 
+    /**
+     * Determines whether this role is the administrator role.
+     *
+     * @return bool True if this is the administrator role; otherwise, false.
+     */
     public function isAdmin(): bool
     {
         return $this->title === self::ADMIN;

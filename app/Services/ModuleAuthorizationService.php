@@ -6,21 +6,27 @@ use App\Contracts\ModuleAuthorization;
 use App\Contracts\ModulePermissionStorage;
 use App\Models\User;
 
+/**
+ * Checks whether a user is allowed to perform an action in a module.
+ */
 final readonly class ModuleAuthorizationService implements ModuleAuthorization
 {
     /**
-     * @param  ModulePermissionStorage  $storage
+     * Creates the authorization service with a module permission storage.
+     *
+     * @param  ModulePermissionStorage  $storage  The source of configured module permissions.
      */
     public function __construct(
         private ModulePermissionStorage $storage
     ) {}
 
     /**
-     * @param  User  $user
-     * @param  string  $module
-     * @param  string  $permission
+     * Checks a permission; administrators are allowed to perform every action.
      *
-     * @return bool
+     * @param  User  $user  The user whose access is being checked.
+     * @param  string  $module  The module identifier.
+     * @param  string  $permission  The permission to check.
+     * @return bool True if the user is allowed to perform the action.
      */
     public function allows(
         User $user,

@@ -13,10 +13,16 @@ use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
+/**
+ * Displays the password reset form and applies password reset requests.
+ */
 class NewPasswordController extends Controller
 {
     /**
-     * Display the password reset view.
+     * Displays the password reset form for the supplied token and request.
+     *
+     * @param  Request  $request  The request containing the reset token and email.
+     * @return View The password reset page.
      */
     public function create(
         Request $request
@@ -25,7 +31,10 @@ class NewPasswordController extends Controller
     }
 
     /**
-     * Handle an incoming new password request.
+     * Validates a password reset request and updates the user's password.
+     *
+     * @param  Request  $request  The request containing the reset token and new password.
+     * @return RedirectResponse Redirects with the reset result.
      *
      * @throws ValidationException
      */

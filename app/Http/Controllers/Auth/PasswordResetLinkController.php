@@ -9,10 +9,15 @@ use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
+/**
+ * Displays the password reset link form and sends reset links.
+ */
 class PasswordResetLinkController extends Controller
 {
     /**
-     * Display the password reset link request view.
+     * Displays the form for requesting a password reset link.
+     *
+     * @return View The password reset link request page.
      */
     public function create(): View
     {
@@ -20,7 +25,10 @@ class PasswordResetLinkController extends Controller
     }
 
     /**
-     * Handle an incoming password reset link request.
+     * Validates the email and requests that a password reset link be sent.
+     *
+     * @param  Request  $request  The request containing the account email address.
+     * @return RedirectResponse Redirects with the result of the reset-link request.
      *
      * @throws ValidationException
      */

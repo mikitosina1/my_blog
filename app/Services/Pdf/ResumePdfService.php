@@ -8,14 +8,17 @@ use App\Extensions\TCPDF_Extension_Resume;
 use Illuminate\Support\Facades\View;
 
 /**
- * ResumePdfService
- * ---------------------------------------------------------------------------------------------------------------------
- * Return built resume
+ * Generates a resume PDF document from the supplied data.
  */
 class ResumePdfService implements PdfServiceInterface
 {
     protected TCPDF_Extension_Resume $tcpdf;
 
+    /**
+     * Creates the PDF generator and receives the temporary image storage service.
+     *
+     * @param  TemporaryPdfImageStorage  $temporaryImages  Service for storing and cleaning up temporary photos.
+     */
     public function __construct(
         protected readonly TemporaryPdfImageStorage $temporaryImages
     ) {
@@ -23,10 +26,10 @@ class ResumePdfService implements PdfServiceInterface
     }
 
     /**
+     * Generates a resume PDF and returns the document as a string.
      *
-     * @param  GeneratePdfData  $data
-     *
-     * @return string
+     * @param  GeneratePdfData  $data  The data used to generate the resume.
+     * @return string The PDF document contents.
      */
     public function generatePdf(
         GeneratePdfData $data
@@ -46,17 +49,9 @@ class ResumePdfService implements PdfServiceInterface
     }
 
     /**
-     * Fonts:
-     ** 'cormorantgaramondb' - bold
-     ** 'cormorantgaramondbi' - bold italic
-     ** 'cormorantgaramondi' - italic
-     ** 'cormorantgaramondlight' - light
-     ** 'cormorantgaramondlighti' - light italic
-     ** 'cormorantgaramondmedium' - medium
-     ** 'cormorantgaramondmediumi' - medium italic
-     ** 'cormorantgaramond' - regular
-     ** 'cormorantgaramondsemib' - semibold
-     ** 'cormorantgaramondsemibi' - semibold italic
+     * Sets the font, page margins, and PDF display options.
+     *
+     * @return void
      */
     private function setMainSettings(): void
     {
@@ -70,12 +65,10 @@ class ResumePdfService implements PdfServiceInterface
     }
 
     /**
-     * generateHtml
-     * -----------------------------------------------------------------------------------------------------------------
+     * Renders the document's HTML representation for the PDF template.
      *
-     * @param  GeneratePdfData  $data
-     *
-     * @return string
+     * @param  GeneratePdfData  $data  The resume data passed to the template.
+     * @return string The rendered document HTML.
      */
     private function generateHtml(
         GeneratePdfData $data
@@ -84,13 +77,10 @@ class ResumePdfService implements PdfServiceInterface
     }
 
     /**
-     * prepareData
-     * -----------------------------------------------------------------------------------------------------------------
-     * return to template additional data if it exists
+     * Prepares the resume attributes and related data for the template.
      *
-     * @param  GeneratePdfData  $data
-     *
-     * @return array
+     * @param  GeneratePdfData  $data  The source data for PDF generation.
+     * @return array<string, mixed> Data made available to the document template.
      */
     private function prepareData(
         GeneratePdfData $data
@@ -114,13 +104,10 @@ class ResumePdfService implements PdfServiceInterface
     }
 
     /**
-     * getAdditionalData
-     * -----------------------------------------------------------------------------------------------------------------
-     * return to template additional data if it exists
+     * Converts additional values in "key:value" format into an associative array.
      *
-     * @param  array  $additional  fields for additional connections name: data
-     *
-     * @return array
+     * @param  array<int, string>  $additional  Additional fields in "key:value" format.
+     * @return array<string, string> Additional fields keyed by their names.
      */
     private function getAdditionalData(
         array $additional = []
@@ -137,10 +124,10 @@ class ResumePdfService implements PdfServiceInterface
     }
 
     /**
+     * Splits a comma-separated skills string and removes empty values and surrounding whitespace.
      *
-     * @param  string|null  $skills
-     *
-     * @return array
+     * @param  string|null  $skills  Comma-separated skills, or null.
+     * @return array<int, string> Non-empty skill names.
      */
     private function prepareSkills(
         ?string $skills
@@ -152,6 +139,12 @@ class ResumePdfService implements PdfServiceInterface
         return array_values(array_filter(array_map(trim(...), explode(',', $skills))));
     }
 
+    /**
+     * Adds a header cell to the current PDF page.
+     *
+     * @param  array<string, mixed>  $data  Header data; currently unused.
+     * @return void
+     */
     private function makeHeader(
         array $data
     ): void {

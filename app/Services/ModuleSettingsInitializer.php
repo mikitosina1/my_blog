@@ -6,13 +6,29 @@ use App\Models\ModuleSettings;
 use App\Models\Role;
 use Illuminate\Support\Facades\Schema;
 
+/**
+ * Initializes module permission settings using the module's defaults.
+ */
 final readonly class ModuleSettingsInitializer
 {
+    /**
+     * Creates the initializer with module permission and settings services.
+     *
+     * @param  ModulePermissionService  $permissions  Service for retrieving permissions and their defaults.
+     * @param  ModuleSettingsService  $settings  Service for reading and saving settings.
+     */
     public function __construct(
         private ModulePermissionService $permissions,
         private ModuleSettingsService $settings
     ) {}
 
+    /**
+     * Creates or updates module settings, adding any missing default permissions.
+     *
+     * @param  string  $moduleName  The module name used to retrieve its permissions.
+     * @param  string  $moduleId  The module identifier in the settings store.
+     * @return ModuleSettings|null The settings model, or null if the required tables do not exist yet.
+     */
     public function initialize(
         string $moduleName,
         string $moduleId
@@ -46,10 +62,11 @@ final readonly class ModuleSettingsInitializer
     }
 
     /**
-     * @param  array<int|string, array<string, bool>>  $defaults
-     * @param  array<string>  $availablePermissions
+     * Normalizes defaults into a structure keyed by role IDs.
      *
-     * @return array<string, array<string, bool>>
+     * @param  array<int|string, array<string, bool>>  $defaults  Defaults keyed by role ID or role title.
+     * @param  array<string>  $availablePermissions  Permissions declared by the module.
+     * @return array<string, array<string, bool>> Default permissions grouped by role ID.
      */
     private function normalizeDefaults(
         array $defaults,
@@ -78,10 +95,12 @@ final readonly class ModuleSettingsInitializer
     }
 
     /**
-     * @param  array<string, array<string, bool>>  $current
-     * @param  array<string, array<string, bool>>  $defaults
-     * @param  array<string>  $availablePermissions
-     * @return array<string, array<string, bool>>
+     * Adds missing permissions without overwriting values that are already saved.
+     *
+     * @param  array<string, array<string, bool>>  $current  Existing role permissions.
+     * @param  array<string, array<string, bool>>  $defaults  Default permissions for roles.
+     * @param  array<string>  $availablePermissions  Permissions declared by the module.
+     * @return array<string, array<string, bool>> The merged role permissions.
      */
     private function mergePermissions(
         array $current,

@@ -5,16 +5,17 @@ namespace App\Contracts;
 use App\Models\User;
 
 /**
- * Provides base for verification of rights Contract
+ * Defines the contract for checking user access to module permissions.
  */
 interface ModuleAuthorization
 {
     /**
-     * @param  User  $user
-     * @param  string  $module
-     * @param  string  $permission
+     * Determines whether a user may perform an action in a module.
      *
-     * @return bool
+     * @param  User  $user  The user whose access is being checked.
+     * @param  string  $module  The module identifier.
+     * @param  string  $permission  The permission to check.
+     * @return bool True if the action is allowed; otherwise, false.
      */
     public function allows(User $user, string $module, string $permission): bool;
 }

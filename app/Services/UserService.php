@@ -6,13 +6,15 @@ use App\Models\User;
 use Illuminate\Support\Str;
 
 /**
- * UserService
- * Class for creating new users
+ * Creates users from validated registration data.
  */
 class UserService
 {
     /**
-     * Create a new user instance after a valid registration.
+     * Creates a user after registration data has been validated.
+     *
+     * @param  StoreUserRequest  $request  The validated user registration request.
+     * @return User The newly created user model.
      */
     public function createFromRequest(
         StoreUserRequest $request
@@ -24,7 +26,10 @@ class UserService
     }
 
     /**
-     * Handle profile photo upload.
+     * Stores the uploaded profile photo or returns the default photo filename.
+     *
+     * @param  StoreUserRequest  $request  The request containing an optional profile photo.
+     * @return string The stored filename or the default image filename.
      */
     private function handleProfilePhoto(
         StoreUserRequest $request
@@ -41,7 +46,11 @@ class UserService
     }
 
     /**
-     * Prepare user data for creation.
+     * Builds the user attributes and hashes the password before persistence.
+     *
+     * @param  array<string, mixed>  $validatedData  The validated registration data.
+     * @param  string  $photo  The profile photo filename.
+     * @return array<string, mixed> Attributes used to create the user model.
      */
     private function prepareUserData(
         array $validatedData,

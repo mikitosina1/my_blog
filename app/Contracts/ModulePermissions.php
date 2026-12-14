@@ -3,17 +3,21 @@
 namespace App\Contracts;
 
 /**
- * Provides base for rights announcing Contract
+ * Defines the permissions and default role access provided by a module.
  */
 interface ModulePermissions
 {
     /**
-     * @return array<string>
+     * Returns the permission names supported by the module.
+     *
+     * @return array<int, string> The module's permission names.
      */
     public static function all(): array;
 
     /**
-     * @return array<int|string, array<string, bool>>
+     * Returns the default permission values keyed by role ID or title.
+     *
+     * @return array<int|string, array<string, bool>> Default permissions by role.
      */
     public static function defaults(): array;
 }

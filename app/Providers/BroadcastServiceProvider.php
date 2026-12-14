@@ -5,10 +5,15 @@ namespace App\Providers;
 use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Support\ServiceProvider;
 
+/**
+ * Configures authenticated broadcasting routes and channel definitions.
+ */
 class BroadcastServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
+     * Registers broadcasting routes and loads the channel definitions.
+     *
+     * @return void
      */
     public function boot(): void
     {

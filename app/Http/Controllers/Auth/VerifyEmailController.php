@@ -8,10 +8,16 @@ use Illuminate\Auth\Events\Verified;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\RedirectResponse;
 
+/**
+ * Verifies the authenticated user's email address.
+ */
 class VerifyEmailController extends Controller
 {
     /**
-     * Mark the authenticated user's email address as verified.
+     * Marks the email as verified and dispatches the verification event if needed.
+     *
+     * @param  EmailVerificationRequest  $request  The signed verification request.
+     * @return RedirectResponse Redirects the user to the home page with verification status.
      */
     public function __invoke(EmailVerificationRequest $request): RedirectResponse
     {

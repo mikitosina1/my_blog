@@ -30,6 +30,9 @@ use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 
+/**
+ * Configures global HTTP middleware, middleware groups, and route aliases.
+ */
 class Kernel extends HttpKernel
 {
     /**

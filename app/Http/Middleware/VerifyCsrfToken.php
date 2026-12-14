@@ -4,6 +4,9 @@ namespace App\Http\Middleware;
 
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken as Middleware;
 
+/**
+ * Verifies CSRF tokens for state-changing web requests.
+ */
 class VerifyCsrfToken extends Middleware
 {
     /**

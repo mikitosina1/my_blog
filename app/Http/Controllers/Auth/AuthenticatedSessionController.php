@@ -11,10 +11,16 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * Starts and ends browser-based authentication sessions.
+ */
 class AuthenticatedSessionController extends Controller
 {
     /**
-     * Handle an incoming authentication request.
+     * Authenticates the submitted credentials and starts a session.
+     *
+     * @param  LoginRequest  $request  The validated login request.
+     * @return RedirectResponse Redirects to the intended destination or home.
      *
      * @throws ValidationException
      */
@@ -33,7 +39,10 @@ class AuthenticatedSessionController extends Controller
     }
 
     /**
-     * Destroy an authenticated session.
+     * Logs out the user and invalidates the current session.
+     *
+     * @param  Request  $request  The current HTTP request.
+     * @return RedirectResponse Redirects to the home page after logout.
      *
      * @throws ValidationException
      */

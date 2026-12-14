@@ -4,8 +4,16 @@ namespace App\Extensions;
 
 use TCPDF;
 
+/**
+ * Extends TCPDF with the custom footer used by resume documents.
+ */
 class TCPDF_Extension_Resume extends TCPDF
 {
+    /**
+     * Renders the resume background and centered page numbering.
+     *
+     * @return void
+     */
     public function Footer(): void
     {
         $this->ImageSVG(public_path('images/Resume_background.svg'), 0, 0, 210, 297);

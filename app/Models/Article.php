@@ -6,17 +6,15 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class Article
+ * Represents an article stored in the articles table.
  *
- * Main Article class definition
- *
- * @property int $id basic article id
- * @property string $role article title
- * @property string $tags article tags
- * @property string $text article description or text
- * @property string $user_id id of creator
- * @property string $created_at when created
- * @property string $updated_at when updated
+ * @property int $id The article identifier.
+ * @property string $role The article title.
+ * @property string $tags The article tags.
+ * @property string $text The article body or description.
+ * @property string $user_id The identifier of the article creator.
+ * @property string $created_at The creation timestamp.
+ * @property string $updated_at The last update timestamp.
  */
 class Article extends Model
 {

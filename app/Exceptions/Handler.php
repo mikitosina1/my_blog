@@ -5,6 +5,9 @@ namespace App\Exceptions;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Throwable;
 
+/**
+ * Configures how application exceptions are reported and rendered.
+ */
 class Handler extends ExceptionHandler
 {
     /**
@@ -15,7 +18,9 @@ class Handler extends ExceptionHandler
     protected $dontFlash = ['current_password', 'password', 'password_confirmation',];
 
     /**
-     * Register the exception handling callbacks for the application.
+     * Registers application exception reporting callbacks.
+     *
+     * @return void
      */
     public function register(): void
     {

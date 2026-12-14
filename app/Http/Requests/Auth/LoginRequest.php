@@ -11,10 +11,15 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * Validates and authenticates a user's login credentials.
+ */
 class LoginRequest extends FormRequest
 {
     /**
-     * Determine if the user is authorized to make this request.
+     * Determines whether the request may be processed.
+     *
+     * @return bool True; authentication is performed by the request's authenticate method.
      */
     public function authorize(): bool
     {
@@ -22,9 +27,9 @@ class LoginRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
+     * Returns the validation rules for login credentials.
      *
-     * @return array<string, Rule|array|string>
+     * @return array<string, Rule|array|string> Validation rules keyed by input field.
      */
     public function rules(): array
     {
@@ -32,7 +37,9 @@ class LoginRequest extends FormRequest
     }
 
     /**
-     * Attempt to authenticate the request's credentials.
+     * Authenticates the submitted credentials and records the user's IP address.
+     *
+     * @return void
      *
      * @throws ValidationException
      */
@@ -54,7 +61,9 @@ class LoginRequest extends FormRequest
     }
 
     /**
-     * Ensure the login request is not rate limited.
+     * Rejects login attempts when the request has exceeded its rate limit.
+     *
+     * @return void
      *
      * @throws ValidationException
      */
@@ -77,7 +86,9 @@ class LoginRequest extends FormRequest
     }
 
     /**
-     * Get the rate-limiting throttle key for the request.
+     * Builds a normalized rate-limit key from the email and IP address.
+     *
+     * @return string The key used by the login rate limiter.
      */
     public function throttleKey(): string
     {

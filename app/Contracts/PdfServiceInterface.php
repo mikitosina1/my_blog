@@ -5,20 +5,15 @@ namespace App\Contracts;
 use App\Data\Pdf\GeneratePdfData;
 
 /**
- * PdfService
- * ---------------------------------------------------------------------------------------------------------------------
- * Interface for PDF documents with their own basics
+ * Defines the contract for services that generate PDF documents.
  */
 interface PdfServiceInterface
 {
     /**
-     * generatePdf
-     * -----------------------------------------------------------------------------------------------------------------
-     * Main function PDF generator
+     * Generates a PDF document from the supplied data.
      *
-     * @param  GeneratePdfData  $data
-     *
-     * @return string
+     * @param  GeneratePdfData  $data  The data used to generate the document.
+     * @return string The generated PDF contents.
      */
     public function generatePdf(GeneratePdfData $data): string;
 }

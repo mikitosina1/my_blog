@@ -7,12 +7,15 @@ use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+/**
+ * Validates profile changes submitted by the authenticated user.
+ */
 class ProfileUpdateRequest extends FormRequest
 {
     /**
-     * Get the validation rules that apply to the request.
+     * Returns the validation rules for profile fields.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\Rule|array|string>
+     * @return array<string, \Illuminate\Contracts\Validation\Rule|array|string> Rules keyed by input field.
      */
     public function rules(): array
     {
@@ -32,6 +35,11 @@ class ProfileUpdateRequest extends FormRequest
         ];
     }
 
+    /**
+     * Converts the validated request into the profile update data object.
+     *
+     * @return UpdateProfileData The validated profile data.
+     */
     public function toData(): UpdateProfileData
     {
         return UpdateProfileData::fromRequest($this);
