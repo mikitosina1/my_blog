@@ -24,6 +24,17 @@ nodejs_version: "22"
 corepack_enable: false
 default_container_timeout: "240"
 
+# Reverb listens in the web container; DDEV Router provides local HTTPS/WSS.
+web_extra_daemons:
+    - name: reverb
+      command: php artisan reverb:start --host=0.0.0.0 --port=6001
+      directory: /var/www/html
+web_extra_exposed_ports:
+    - name: reverb
+      container_port: 6001
+      http_port: 8098
+      https_port: 8099
+
 # Key features of DDEV's config.yaml:
 
 # name: <projectname> # Name of the project, automatically provides
