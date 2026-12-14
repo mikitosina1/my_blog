@@ -8,19 +8,16 @@ use Illuminate\Support\Facades\Schema;
 
 final readonly class ModuleSettingsInitializer
 {
-    public function __construct(private ModulePermissionService $permissions, private ModuleSettingsService $settings)
-    {
-    }
+    public function __construct(
+        private ModulePermissionService $permissions,
+        private ModuleSettingsService $settings
+    ) {}
 
-    /**
-     * @param  string  $moduleName
-     * @param  string  $moduleId
-     *
-     * @return ModuleSettings|null
-     */
-    public function initialize(string $moduleName, string $moduleId): ?ModuleSettings
-    {
-        if (!Schema::hasTable('roles') || !Schema::hasTable('module_settings')) {
+    public function initialize(
+        string $moduleName,
+        string $moduleId
+    ): ?ModuleSettings {
+        if (! Schema::hasTable('roles') || ! Schema::hasTable('module_settings')) {
             return null;
         }
 
@@ -54,24 +51,26 @@ final readonly class ModuleSettingsInitializer
      *
      * @return array<string, array<string, bool>>
      */
-    private function normalizeDefaults(array $defaults, array $availablePermissions): array
-    {
-        $roleIdsByTitle = Role::query()->pluck('id', 'title')->mapWithKeys(fn(
+    private function normalizeDefaults(
+        array $defaults,
+        array $availablePermissions
+    ): array {
+        $roleIdsByTitle = Role::query()->pluck('id', 'title')->mapWithKeys(fn (
             $id,
             string $title
-        ) => [$title => (string)$id])->all();
+        ) => [$title => (string) $id])->all();
 
         $normalized = [];
 
         foreach ($defaults as $role => $rolePermissions) {
-            $roleId = is_numeric($role) ? (string)$role : ($roleIdsByTitle[$role] ?? null);
+            $roleId = is_numeric($role) ? (string) $role : ($roleIdsByTitle[$role] ?? null);
 
             if ($roleId === null || $roleId === '0') {
                 continue;
             }
 
             foreach ($availablePermissions as $permission) {
-                $normalized[$roleId][$permission] = (bool)($rolePermissions[$permission] ?? false);
+                $normalized[$roleId][$permission] = (bool) ($rolePermissions[$permission] ?? false);
             }
         }
 
@@ -82,14 +81,16 @@ final readonly class ModuleSettingsInitializer
      * @param  array<string, array<string, bool>>  $current
      * @param  array<string, array<string, bool>>  $defaults
      * @param  array<string>  $availablePermissions
-     *
      * @return array<string, array<string, bool>>
      */
-    private function mergePermissions(array $current, array $defaults, array $availablePermissions): array
-    {
+    private function mergePermissions(
+        array $current,
+        array $defaults,
+        array $availablePermissions
+    ): array {
         foreach ($defaults as $roleId => $rolePermissions) {
             foreach ($availablePermissions as $permission) {
-                if (!array_key_exists($permission, $current[$roleId] ?? [])) {
+                if (! \array_key_exists($permission, $current[$roleId] ?? [])) {
                     $current[$roleId][$permission] = $rolePermissions[$permission] ?? false;
                 }
             }

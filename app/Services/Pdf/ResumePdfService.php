@@ -16,8 +16,9 @@ class ResumePdfService implements PdfServiceInterface
 {
     protected TCPDF_Extension_Resume $tcpdf;
 
-    public function __construct(protected readonly TemporaryPdfImageStorage $temporaryImages)
-    {
+    public function __construct(
+        protected readonly TemporaryPdfImageStorage $temporaryImages
+    ) {
         $this->tcpdf = new TCPDF_Extension_Resume;
     }
 
@@ -27,8 +28,9 @@ class ResumePdfService implements PdfServiceInterface
      *
      * @return string
      */
-    public function generatePdf(GeneratePdfData $data): string
-    {
+    public function generatePdf(
+        GeneratePdfData $data
+    ): string {
         try {
             $this->setMainSettings();
             $this->tcpdf->AddPage();
@@ -75,8 +77,9 @@ class ResumePdfService implements PdfServiceInterface
      *
      * @return string
      */
-    private function generateHtml(GeneratePdfData $data): string
-    {
+    private function generateHtml(
+        GeneratePdfData $data
+    ): string {
         return View::make('documents.'.mb_strtolower($data->type), $this->prepareData($data))->render();
     }
 
@@ -89,8 +92,9 @@ class ResumePdfService implements PdfServiceInterface
      *
      * @return array
      */
-    private function prepareData(GeneratePdfData $data): array
-    {
+    private function prepareData(
+        GeneratePdfData $data
+    ): array {
         return [
             'type' => mb_strtolower($data->type),
             'name' => $data->name,
@@ -118,8 +122,9 @@ class ResumePdfService implements PdfServiceInterface
      *
      * @return array
      */
-    private function getAdditionalData(array $additional = []): array
-    {
+    private function getAdditionalData(
+        array $additional = []
+    ): array {
         $additional_fields = [];
         if ($additional) {
             foreach ($additional as $addValue) {
@@ -137,8 +142,9 @@ class ResumePdfService implements PdfServiceInterface
      *
      * @return array
      */
-    private function prepareSkills(?string $skills): array
-    {
+    private function prepareSkills(
+        ?string $skills
+    ): array {
         if ($skills === null || trim($skills) === '') {
             return [];
         }
@@ -146,8 +152,9 @@ class ResumePdfService implements PdfServiceInterface
         return array_values(array_filter(array_map(trim(...), explode(',', $skills))));
     }
 
-    private function makeHeader(array $data): void
-    {
+    private function makeHeader(
+        array $data
+    ): void {
         $this->tcpdf->Cell(0);
     }
 }

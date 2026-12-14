@@ -32,7 +32,7 @@ class StoreUserRequest extends FormRequest
             'name' => 'required|string|max:250|min:3',
             'lastname' => 'nullable|string|max:250',
             'date_of_birth' => ['nullable', 'date', 'before_or_equal:today'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class,],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
             'profile_photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'bio' => 'nullable|string|max:500',

@@ -9,8 +9,9 @@ final class ModulePermissionService
     /**
      * @return array<string>
      */
-    public function get(string $moduleName): array
-    {
+    public function get(
+        string $moduleName
+    ): array {
         $class = $this->resolveClass($moduleName);
 
         if ($class === null) {
@@ -23,15 +24,16 @@ final class ModulePermissionService
     /**
      * @return class-string<ModulePermissions>|null
      */
-    private function resolveClass(string $moduleName): ?string
-    {
-        $class = sprintf('Modules\\%s\\App\\Permissions\\%sPermissions', $moduleName, $moduleName);
+    private function resolveClass(
+        string $moduleName
+    ): ?string {
+        $class = \sprintf('Modules\\%s\\App\\Permissions\\%sPermissions', $moduleName, $moduleName);
 
-        if (!class_exists($class)) {
+        if (! class_exists($class)) {
             return null;
         }
 
-        if (!is_subclass_of($class, ModulePermissions::class)) {
+        if (! is_subclass_of($class, ModulePermissions::class)) {
             return null;
         }
 
@@ -41,8 +43,9 @@ final class ModulePermissionService
     /**
      * @return array<int|string, array<string, bool>>
      */
-    public function getDefaults(string $moduleName): array
-    {
+    public function getDefaults(
+        string $moduleName
+    ): array {
         $class = $this->resolveClass($moduleName);
 
         if ($class === null) {

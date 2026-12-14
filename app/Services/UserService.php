@@ -14,8 +14,9 @@ class UserService
     /**
      * Create a new user instance after a valid registration.
      */
-    public function createFromRequest(StoreUserRequest $request): User
-    {
+    public function createFromRequest(
+        StoreUserRequest $request
+    ): User {
         $photo = $this->handleProfilePhoto($request);
         $data = $this->prepareUserData($request->validated(), $photo);
 
@@ -25,8 +26,9 @@ class UserService
     /**
      * Handle profile photo upload.
      */
-    private function handleProfilePhoto(StoreUserRequest $request): string
-    {
+    private function handleProfilePhoto(
+        StoreUserRequest $request
+    ): string {
         if ($request->hasFile('profile_photo')) {
             $photo = $request->file('profile_photo');
             $filename = Str::random(40).'.'.$photo->getClientOriginalExtension();
@@ -41,8 +43,10 @@ class UserService
     /**
      * Prepare user data for creation.
      */
-    private function prepareUserData(array $validatedData, string $photo): array
-    {
+    private function prepareUserData(
+        array $validatedData,
+        string $photo
+    ): array {
         return [
             'name' => $validatedData['name'],
             'lastname' => $validatedData['lastname'] ?? '',

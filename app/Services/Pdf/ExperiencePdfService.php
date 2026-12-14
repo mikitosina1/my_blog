@@ -15,8 +15,9 @@ class ExperiencePdfService implements PdfServiceInterface
         $this->tcpdf = new TCPDF_Extension_Resume;
     }
 
-    public function generatePdf(GeneratePdfData $data): string
-    {
+    public function generatePdf(
+        GeneratePdfData $data
+    ): string {
         $this->tcpdf->AddPage();
         $this->tcpdf->SetFont('times', 'B', 16);
         $this->tcpdf->Cell(40, 10, $data->type);

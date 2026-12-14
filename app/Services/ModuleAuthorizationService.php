@@ -11,9 +11,9 @@ final readonly class ModuleAuthorizationService implements ModuleAuthorization
     /**
      * @param  ModulePermissionStorage  $storage
      */
-    public function __construct(private ModulePermissionStorage $storage)
-    {
-    }
+    public function __construct(
+        private ModulePermissionStorage $storage
+    ) {}
 
     /**
      * @param  User  $user
@@ -22,8 +22,11 @@ final readonly class ModuleAuthorizationService implements ModuleAuthorization
      *
      * @return bool
      */
-    public function allows(User $user, string $module, string $permission): bool
-    {
+    public function allows(
+        User $user,
+        string $module,
+        string $permission
+    ): bool {
         if ($user->isAdmin()) {
             return true;
         }
