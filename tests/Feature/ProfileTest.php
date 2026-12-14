@@ -4,106 +4,126 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use JsonException;
 use Tests\TestCase;
 
 class ProfileTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_profile_page_is_displayed(): void
+    public function test_profile_page_is_available_to_a_verified_user_and_uses_react(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->user()->create();
 
-        $response = $this
+        $this->withoutVite()
             ->actingAs($user)
-            ->get('/profile');
-
-        $response->assertOk();
+            ->get('/profile')
+            ->assertOk()
+            ->assertSee('<div id="app"></div>', false);
     }
 
-    /**
-     * @throws JsonException
-     */
-    public function test_profile_information_can_be_updated(): void
+    public function test_guest_is_redirected_from_profile_page_to_login(): void
     {
-        $user = User::factory()->create();
-
-        $response = $this
-            ->actingAs($user)
-            ->patch('/profile', [
-                'name' => 'Test User',
-                'email' => 'test@example.com',
-            ]);
-
-        $response
-            ->assertSessionHasNoErrors()
-            ->assertRedirect('/profile');
-
-        $user->refresh();
-
-        $this->assertSame('Test User', $user->name);
-        $this->assertSame('test@example.com', $user->email);
-        $this->assertNull($user->email_verified_at);
+        $this->get('/profile')->assertRedirect('/login');
     }
 
-    /**
-     * @throws JsonException
-     */
-    public function test_email_verification_status_is_unchanged_when_the_email_address_is_unchanged(): void
+    public function test_current_user_api_returns_the_authenticated_user(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->user()->create();
 
-        $response = $this
-            ->actingAs($user)
-            ->patch('/profile', [
-                'name' => 'Test User',
+        $this->actingAs($user)
+            ->getJson('/api/v1/me')
+            ->assertOk()
+            ->assertJsonPath('data.id', $user->id)
+            ->assertJsonPath('data.email', $user->email);
+    }
+
+    public function test_current_user_api_rejects_a_guest(): void
+    {
+        $this->getJson('/api/v1/me')->assertUnauthorized();
+    }
+
+    public function test_profile_information_can_be_updated_through_the_api(): void
+    {
+        $user = User::factory()->user()->create();
+
+        $this->actingAs($user)
+            ->withHeader('Origin', 'http://localhost')
+            ->patchJson('/api/v1/me', [
+                'name' => 'Updated Name',
+                'lastname' => 'Updated Lastname',
+                'email' => 'updated@example.com',
+            ])
+            ->assertOk()
+            ->assertJsonPath('data.name', 'Updated Name')
+            ->assertJsonPath('data.email', 'updated@example.com')
+            ->assertJsonPath('data.email_verified', false);
+
+        $this->assertDatabaseHas('users', [
+            'id' => $user->id,
+            'name' => 'Updated Name',
+            'lastname' => 'Updated Lastname',
+            'email' => 'updated@example.com',
+            'email_verified_at' => null,
+        ]);
+    }
+
+    public function test_profile_update_rejects_an_email_used_by_another_user(): void
+    {
+        $user = User::factory()->user()->create();
+        $otherUser = User::factory()->user()->create();
+
+        $this->actingAs($user)
+            ->withHeader('Origin', 'http://localhost')
+            ->patchJson('/api/v1/me', [
+                'name' => 'Updated Name',
+                'email' => $otherUser->email,
+            ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('email');
+
+        $this->assertSame($user->email, $user->fresh()->email);
+    }
+
+    public function test_profile_update_keeps_email_verified_when_email_does_not_change(): void
+    {
+        $user = User::factory()->user()->create();
+
+        $this->actingAs($user)
+            ->withHeader('Origin', 'http://localhost')
+            ->patchJson('/api/v1/me', [
+                'name' => 'Updated Name',
                 'email' => $user->email,
-            ]);
+            ])
+            ->assertOk()
+            ->assertJsonPath('data.email_verified', true);
 
-        $response
-            ->assertSessionHasNoErrors()
-            ->assertRedirect('/profile');
-
-        $this->assertNotNull($user->refresh()->email_verified_at);
+        $this->assertNotNull($user->fresh()->email_verified_at);
     }
 
-    /**
-     * @throws JsonException
-     */
-    public function test_user_can_delete_their_account(): void
+    public function test_user_can_delete_their_account_with_their_password(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->user()->create();
 
-        $response = $this
-            ->actingAs($user)
-            ->delete('/profile', [
-                'password' => 'password',
-            ]);
-
-        $response
-            ->assertSessionHasNoErrors()
-            ->assertRedirect('/');
+        $this->actingAs($user)
+            ->withHeader('Origin', 'http://localhost')
+            ->deleteJson('/api/v1/me', ['password' => 'password'])
+            ->assertOk()
+            ->assertJson(['message' => 'Account deleted.']);
 
         $this->assertGuest();
-        $this->assertNull($user->fresh());
+        $this->assertDatabaseMissing('users', ['id' => $user->id]);
     }
 
-    public function test_correct_password_must_be_provided_to_delete_account(): void
+    public function test_user_cannot_delete_their_account_with_an_invalid_password(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->user()->create();
 
-        $response = $this
-            ->actingAs($user)
-            ->from('/profile')
-            ->delete('/profile', [
-                'password' => 'wrong-password',
-            ]);
+        $this->actingAs($user)
+            ->withHeader('Origin', 'http://localhost')
+            ->deleteJson('/api/v1/me', ['password' => 'wrong-password'])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('password');
 
-        $response
-            ->assertSessionHasErrors('password')
-            ->assertRedirect('/profile');
-
-        $this->assertNotNull($user->fresh());
+        $this->assertDatabaseHas('users', ['id' => $user->id]);
     }
 }

@@ -3,7 +3,6 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\User;
-use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -11,45 +10,54 @@ class AuthenticationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_login_screen_can_be_rendered(): void
+    public function test_login_page_serves_the_react_application(): void
     {
-        $response = $this->get('/login');
-
-        $response->assertStatus(200);
+        $this->withoutVite()
+            ->get('/login')
+            ->assertOk()
+            ->assertSee('<div id="app"></div>', false);
     }
 
-    public function test_users_can_authenticate_using_the_login_screen(): void
+    public function test_user_can_log_in_through_the_api(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->user()->create();
 
-        $response = $this->post('/login', [
-            'email' => $user->email,
-            'password' => 'password',
-        ]);
+        $this->withHeader('Origin', 'http://localhost')
+            ->postJson('/api/v1/auth/login', [
+                'email' => $user->email,
+                'password' => 'password',
+            ])
+            ->assertOk()
+            ->assertJsonPath('data.email', $user->email);
 
-        $this->assertAuthenticated();
-        $response->assertRedirect(RouteServiceProvider::HOME);
+        $this->assertAuthenticatedAs($user);
     }
 
-    public function test_users_can_not_authenticate_with_invalid_password(): void
+    public function test_invalid_api_login_credentials_are_rejected(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->user()->create();
 
-        $this->post('/login', [
-            'email' => $user->email,
-            'password' => 'wrong-password',
-        ]);
+        $this->withHeader('Origin', 'http://localhost')
+            ->postJson('/api/v1/auth/login', [
+                'email' => $user->email,
+                'password' => 'wrong-password',
+            ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('email');
 
         $this->assertGuest();
     }
 
-    public function test_users_can_logout(): void
+    public function test_authenticated_user_can_log_out_through_the_api(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->user()->create();
 
-        $response = $this->actingAs($user)->post('/logout');
+        $this->actingAs($user)
+            ->withHeader('Origin', 'http://localhost')
+            ->postJson('/api/v1/auth/logout')
+            ->assertOk()
+            ->assertJson(['message' => 'Logged out.']);
 
         $this->assertGuest();
-        $response->assertRedirect('/');
     }
 }
