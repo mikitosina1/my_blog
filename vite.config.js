@@ -22,7 +22,6 @@ async function getConfig() {
         'resources/js/app.js',
         'resources/js/pages/resume.js',
         'resources/js/pages/dashboard.js',
-        // 'resources/js/ck_editor.js'
 
         // react
         'resources/ts/app/main.tsx',
