@@ -9,20 +9,11 @@ use App\Services\UserService;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\View\View;
 
 class RegisteredUserController extends Controller
 {
     public function __construct(private readonly UserService $userService)
     {
-    }
-
-    /**
-     * Display the registration view.
-     */
-    public function create(): View
-    {
-        return view('auth.register');
     }
 
     /**
@@ -36,6 +27,6 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
-        return redirect(RouteServiceProvider::DASHBOARD);
+        return redirect(RouteServiceProvider::HOME);
     }
 }

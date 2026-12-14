@@ -11,15 +11,6 @@ use Illuminate\Support\Facades\Route;
 class RouteServiceProvider extends ServiceProvider
 {
     /**
-     * The path to application's "dashboard" route.
-     *
-     * Typically, users are redirected here after authentication.
-     *
-     * @var string
-     */
-    public const string DASHBOARD = '/dashboard';
-
-    /**
      * The path to application's "home" route.
      *
      * @var string

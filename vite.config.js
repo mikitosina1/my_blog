@@ -11,12 +11,8 @@ async function getConfig() {
     const paths = [
         // css
         'resources/css/app.css',
-        'resources/css/about.css',
-        'resources/css/welcome.css',
         'resources/css/resume.css',
         'resources/css/dashboard.css',
-        'resources/css/auth/login.css',
-        'resources/css/auth/register.css',
 
         // js
         'resources/js/app.js',

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>test page for react learning</title>
+    <title>{{ config('app.name', 'Laravel') }}</title>
     @vite('resources/ts/app/main.tsx')
 </head>
 <body>
