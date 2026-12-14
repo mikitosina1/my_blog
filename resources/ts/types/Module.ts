@@ -1,3 +1,4 @@
+import type {ComponentType} from 'react';
 import type {LucideIcon} from 'lucide-react';
 import type {RouteObject} from 'react-router-dom';
 
@@ -12,4 +13,9 @@ export interface ReactModule {
     navigation?: MenuItem[];
 
     icons?: Record<string, LucideIcon>;
+
+    widgets?: Array<{
+        id: string;
+        component: ComponentType;
+    }>;
 }

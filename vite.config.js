@@ -2,7 +2,10 @@ import {defineConfig} from 'vite';
 import laravel from 'laravel-vite-plugin';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 import collectModuleAssetsPaths from './vite-module-loader.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 async function getConfig() {
     const paths = [
