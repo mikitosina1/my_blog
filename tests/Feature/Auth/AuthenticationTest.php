@@ -22,7 +22,7 @@ class AuthenticationTest extends TestCase
     {
         $user = User::factory()->user()->create();
 
-        $this->withHeader('Origin', 'http://localhost')
+        $this->withHeader('Origin', config('app.url'))
             ->postJson('/api/v1/auth/login', [
                 'email' => $user->email,
                 'password' => 'password',
@@ -37,7 +37,7 @@ class AuthenticationTest extends TestCase
     {
         $user = User::factory()->user()->create();
 
-        $this->withHeader('Origin', 'http://localhost')
+        $this->withHeader('Origin', config('app.url'))
             ->postJson('/api/v1/auth/login', [
                 'email' => $user->email,
                 'password' => 'wrong-password',
@@ -45,19 +45,24 @@ class AuthenticationTest extends TestCase
             ->assertUnprocessable()
             ->assertJsonValidationErrors('email');
 
-        $this->assertGuest();
+        $this->assertGuest('web');
     }
 
     public function test_authenticated_user_can_log_out_through_the_api(): void
     {
         $user = User::factory()->user()->create();
+        $this->withHeader('Origin', config('app.url'))
+            ->postJson('/api/v1/auth/login', [
+                'email' => $user->email,
+                'password' => 'password',
+            ])
+            ->assertOk();
 
-        $this->actingAs($user)
-            ->withHeader('Origin', 'http://localhost')
+        $this->withHeader('Origin', config('app.url'))
             ->postJson('/api/v1/auth/logout')
             ->assertOk()
             ->assertJson(['message' => 'Logged out.']);
 
-        $this->assertGuest();
+        $this->assertGuest('web');
     }
 }

@@ -18,7 +18,7 @@ class DeleteProfileAction
      */
     public function execute(User $user): void
     {
-        Auth::logout();
+        Auth::guard('web')->logout();
 
         $user->delete();
     }

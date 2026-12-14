@@ -23,7 +23,7 @@ class RegistrationTest extends TestCase
     {
         Event::fake([Registered::class]);
 
-        $this->withHeader('Origin', 'http://localhost')
+        $this->withHeader('Origin', config('app.url'))
             ->postJson('/api/v1/auth/register', [
                 'name' => 'Test User',
                 'lastname' => 'Example',
@@ -47,7 +47,7 @@ class RegistrationTest extends TestCase
 
     public function test_registration_rejects_invalid_input(): void
     {
-        $this->withHeader('Origin', 'http://localhost')
+        $this->withHeader('Origin', config('app.url'))
             ->postJson('/api/v1/auth/register', [
                 'name' => 'A',
                 'email' => 'not-an-email',

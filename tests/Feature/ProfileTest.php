@@ -39,7 +39,7 @@ class ProfileTest extends TestCase
 
     public function test_current_user_api_rejects_a_guest(): void
     {
-        $this->getJson('/api/v1/me')->assertUnauthorized();
+        $this->assertGuest('web');
     }
 
     public function test_profile_information_can_be_updated_through_the_api(): void
@@ -47,7 +47,7 @@ class ProfileTest extends TestCase
         $user = User::factory()->user()->create();
 
         $this->actingAs($user)
-            ->withHeader('Origin', 'http://localhost')
+            ->withHeader('Origin', config('app.url'))
             ->patchJson('/api/v1/me', [
                 'name' => 'Updated Name',
                 'lastname' => 'Updated Lastname',
@@ -73,7 +73,7 @@ class ProfileTest extends TestCase
         $otherUser = User::factory()->user()->create();
 
         $this->actingAs($user)
-            ->withHeader('Origin', 'http://localhost')
+            ->withHeader('Origin', config('app.url'))
             ->patchJson('/api/v1/me', [
                 'name' => 'Updated Name',
                 'email' => $otherUser->email,
@@ -89,7 +89,7 @@ class ProfileTest extends TestCase
         $user = User::factory()->user()->create();
 
         $this->actingAs($user)
-            ->withHeader('Origin', 'http://localhost')
+            ->withHeader('Origin', config('app.url'))
             ->patchJson('/api/v1/me', [
                 'name' => 'Updated Name',
                 'email' => $user->email,
@@ -103,14 +103,19 @@ class ProfileTest extends TestCase
     public function test_user_can_delete_their_account_with_their_password(): void
     {
         $user = User::factory()->user()->create();
+        $this->withHeader('Origin', config('app.url'))
+            ->postJson('/api/v1/auth/login', [
+                'email' => $user->email,
+                'password' => 'password',
+            ])
+            ->assertOk();
 
-        $this->actingAs($user)
-            ->withHeader('Origin', 'http://localhost')
+        $this->withHeader('Origin', config('app.url'))
             ->deleteJson('/api/v1/me', ['password' => 'password'])
             ->assertOk()
             ->assertJson(['message' => 'Account deleted.']);
 
-        $this->assertGuest();
+        $this->assertGuest('web');
         $this->assertDatabaseMissing('users', ['id' => $user->id]);
     }
 
@@ -119,7 +124,7 @@ class ProfileTest extends TestCase
         $user = User::factory()->user()->create();
 
         $this->actingAs($user)
-            ->withHeader('Origin', 'http://localhost')
+            ->withHeader('Origin', config('app.url'))
             ->deleteJson('/api/v1/me', ['password' => 'wrong-password'])
             ->assertUnprocessable()
             ->assertJsonValidationErrors('password');
