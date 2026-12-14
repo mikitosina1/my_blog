@@ -1,19 +1,34 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Actions\Profile\DeleteProfileAction;
+use App\Http\Controllers\Api\V1\AppBootstrapController;
+use App\Http\Controllers\Api\V1\Auth\CurrentUserController;
+use App\Http\Controllers\Api\V1\Auth\ProfileController;
+use App\Http\Controllers\Api\V1\Auth\RegistrationController;
+use App\Http\Controllers\Api\V1\Auth\SessionController;
+use App\Http\Requests\Auth\DeleteProfileRequest;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "api" middleware group. Make something great!
-|
-*/
+Route::prefix('v1')
+    ->name('api.v1.')
+    ->group(function () {
+        Route::middleware('guest')->group(function () {
+            Route::post('/auth/register', [RegistrationController::class, 'store'])->name('auth.register');
+            Route::post('/auth/login', [SessionController::class, 'store'])->name('auth.login');
+        });
+        Route::middleware('auth:sanctum')->group(function () {
+            Route::get('/me', CurrentUserController::class)->name('me');
+            Route::patch('/me', [ProfileController::class, 'update'])->name('me.update');
+            Route::delete('/me', function (DeleteProfileRequest $request, DeleteProfileAction $action) {
+                $action->execute($request->user());
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
-});
+                return response()->json(['message' => 'Account deleted.']);
+            })->name('me.destroy');
+            Route::post('/auth/logout', [SessionController::class, 'destroy'])->name('auth.logout');
+        });
+        Route::get('/app/bootstrap', AppBootstrapController::class)
+            ->middleware('web')
+            ->name('api.app.bootstrap');
+    });

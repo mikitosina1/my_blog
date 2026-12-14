@@ -4,6 +4,9 @@ namespace App\Http\Middleware;
 
 use Illuminate\Foundation\Http\Middleware\TrimStrings as Middleware;
 
+/**
+ * Trims whitespace from request input except for explicitly excluded fields.
+ */
 class TrimStrings extends Middleware
 {
     /**
@@ -11,9 +14,5 @@ class TrimStrings extends Middleware
      *
      * @var array<int, string>
      */
-    protected $except = [
-        'current_password',
-        'password',
-        'password_confirmation',
-    ];
+    protected $except = ['current_password', 'password', 'password_confirmation',];
 }

@@ -4,6 +4,9 @@ namespace App\Http\Middleware;
 
 use Illuminate\Cookie\Middleware\EncryptCookies as Middleware;
 
+/**
+ * Configures cookie encryption exclusions for incoming and outgoing requests.
+ */
 class EncryptCookies extends Middleware
 {
     /**
@@ -11,7 +14,6 @@ class EncryptCookies extends Middleware
      *
      * @var array<int, string>
      */
-    protected $except = [
-        //
+    protected $except = [//
     ];
 }

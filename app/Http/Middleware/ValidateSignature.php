@@ -4,6 +4,9 @@ namespace App\Http\Middleware;
 
 use Illuminate\Routing\Middleware\ValidateSignature as Middleware;
 
+/**
+ * Validates signed URLs, with optional query parameters excluded from the signature.
+ */
 class ValidateSignature extends Middleware
 {
     /**
@@ -11,8 +14,7 @@ class ValidateSignature extends Middleware
      *
      * @var array<int, string>
      */
-    protected $except = [
-        // 'fbclid',
+    protected $except = [// 'fbclid',
         // 'utm_campaign',
         // 'utm_content',
         // 'utm_medium',

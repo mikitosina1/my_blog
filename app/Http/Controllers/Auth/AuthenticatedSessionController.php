@@ -10,25 +10,23 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
-use Illuminate\View\View;
 
+/**
+ * Starts and ends browser-based authentication sessions.
+ */
 class AuthenticatedSessionController extends Controller
 {
     /**
-     * Display the login view.
-     */
-    public function create(): View
-    {
-        return view('auth.login');
-    }
-
-    /**
-     * Handle an incoming authentication request.
+     * Authenticates the submitted credentials and starts a session.
+     *
+     * @param  LoginRequest  $request  The validated login request.
+     * @return RedirectResponse Redirects to the intended destination or home.
      *
      * @throws ValidationException
      */
-    public function store(LoginRequest $request): RedirectResponse
-    {
+    public function store(
+        LoginRequest $request
+    ): RedirectResponse {
         $request->authenticate();
 
         $request->session()->regenerate();
@@ -41,12 +39,16 @@ class AuthenticatedSessionController extends Controller
     }
 
     /**
-     * Destroy an authenticated session.
+     * Logs out the user and invalidates the current session.
+     *
+     * @param  Request  $request  The current HTTP request.
+     * @return RedirectResponse Redirects to the home page after logout.
      *
      * @throws ValidationException
      */
-    public function destroy(Request $request): RedirectResponse
-    {
+    public function destroy(
+        Request $request
+    ): RedirectResponse {
         Auth::guard('web')->logout();
 
         $request->session()->invalidate();

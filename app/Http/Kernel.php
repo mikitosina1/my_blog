@@ -28,7 +28,11 @@ use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 
+/**
+ * Configures global HTTP middleware, middleware groups, and route aliases.
+ */
 class Kernel extends HttpKernel
 {
     /**
@@ -38,8 +42,7 @@ class Kernel extends HttpKernel
      *
      * @var array<int, class-string|string>
      */
-    protected $middleware = [
-        // \App\Http\Middleware\TrustHosts::class,
+    protected $middleware = [// \App\Http\Middleware\TrustHosts::class,
         TrustProxies::class,
         HandleCors::class,
         PreventRequestsDuringMaintenance::class,
@@ -64,11 +67,7 @@ class Kernel extends HttpKernel
             SetLocale::class,
         ],
 
-        'api' => [
-            // \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
-            ThrottleRequests::class.':api',
-            SubstituteBindings::class,
-        ],
+        'api' => [EnsureFrontendRequestsAreStateful::class, ThrottleRequests::class.':api', SubstituteBindings::class,],
     ];
 
     /**

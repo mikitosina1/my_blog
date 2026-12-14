@@ -8,47 +8,40 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 
+/**
+ * Configures application routes and API request rate limiting.
+ */
 class RouteServiceProvider extends ServiceProvider
 {
-    /**
-     * The path to application's "dashboard" route.
-     *
-     * Typically, users are redirected here after authentication.
-     *
-     * @var string
-     */
-    public const DASHBOARD = '/dashboard';
-
     /**
      * The path to application's "home" route.
      *
      * @var string
      */
-    public const HOME = '/';
+    public const string HOME = '/';
 
     /**
      * The path to application's "about" route.
      *
      * @var string
      */
-    public const ABOUT = '/about';
+    public const string ABOUT = '/about';
 
     /**
-     * Define your route model bindings, pattern filters, and other route configuration.
+     * Configures API rate limiting and registers the web and API route groups.
+     *
+     * @return void
      */
     public function boot(): void
     {
-        RateLimiter::for('api', function (Request $request) {
+        RateLimiter::for('api', static function (Request $request) {
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });
 
         $this->routes(function () {
-            Route::middleware('api')
-                ->prefix('api')
-                ->group(base_path('routes/api.php'));
+            Route::middleware('api')->prefix('api')->group(base_path('routes/api.php'));
 
-            Route::middleware('web')
-                ->group(base_path('routes/web.php'));
+            Route::middleware('web')->group(base_path('routes/web.php'));
         });
     }
 }

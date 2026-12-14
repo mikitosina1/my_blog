@@ -4,17 +4,18 @@ namespace App\Http\Middleware;
 
 use Illuminate\Http\Middleware\TrustHosts as Middleware;
 
+/**
+ * Restricts requests to host names associated with the configured application URL.
+ */
 class TrustHosts extends Middleware
 {
     /**
-     * Get the host patterns that should be trusted.
+     * Returns the host patterns trusted by the application.
      *
-     * @return array<int, string|null>
+     * @return array<int, string|null> Trusted host patterns.
      */
     public function hosts(): array
     {
-        return [
-            $this->allSubdomainsOfApplicationUrl(),
-        ];
+        return [$this->allSubdomainsOfApplicationUrl(),];
     }
 }

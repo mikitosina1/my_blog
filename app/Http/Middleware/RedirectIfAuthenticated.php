@@ -8,12 +8,18 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * Redirects authenticated users away from guest-only routes.
+ */
 class RedirectIfAuthenticated
 {
     /**
-     * Handle an incoming request.
+     * Checks the requested authentication guards and redirects signed-in users.
      *
+     * @param  Request  $request  The incoming HTTP request.
      * @param  Closure(Request): (Response)  $next
+     * @param  string  ...$guards  The authentication guards to check.
+     * @return Response The redirect response or response from the next middleware.
      */
     public function handle(Request $request, Closure $next, string ...$guards): Response
     {
