@@ -16,7 +16,7 @@ const translationKeys: Record<string, string> = {
     profile_title: 'auth.profile_information',
     email: 'auth.email',
     email_placeholder: 'auth.email_placeholder',
-    password: 'auth.password',
+    password: 'auth.password_label',
     password_placeholder: 'auth.password_placeholder',
     remember: 'auth.remember',
     sign_in: 'auth.sign_in',

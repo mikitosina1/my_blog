@@ -42,7 +42,7 @@ return [
     'save_error' => 'Profil konnte nicht gespeichert werden.',
 
     'failed' => 'Diese Anmeldeinformationen stimmen nicht mit unseren Unterlagen überein.',
-    'password' => 'Das angegebene Passwort ist falsch.',
+    'incorrect_password' => 'Das angegebene Passwort ist falsch.',
     'throttle' => 'Zu viele Anmeldeversuche. Bitte versuchen Sie es in :5 Minuten erneut.',
     'registered' => 'Sie sind erfolgreich registriert! Jetzt können Sie die Erweiterungsfunktion nutzen. ^^',
     'forgot_password_btn' => 'Haben Sie Ihr Passwort vergessen?',
