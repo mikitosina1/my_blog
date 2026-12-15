@@ -1,40 +1,44 @@
-.PHONY: setup start composer npm-install npm-dev npm-build clear-cache migrate serve clean
-setup: start composer migrate npm-install npm-build
+.PHONY: setup start env composer npm-install key storage-link migrate npm-dev npm-build npm-watch clear-cache serve clean launch
 
-start: ## Starts ddev
+setup: start env composer npm-install key storage-link migrate npm-build
+
+start: ## Start the DDEV project
 	ddev start
-	ddev auth ssh
 
-composer: ## Install composer
+env: ## Create .env from the example when missing
+	ddev exec bash -lc 'test -f .env || cp .env.example .env'
+
+composer: ## Install PHP dependencies
 	ddev exec composer install
 
-npm-install: ## Install npm
+npm-install: ## Install JavaScript dependencies
 	ddev exec npm install
 
-npm-dev: ## Runs build for dev
-	ddev exec npm run dev
+key: ## Generate APP_KEY only when it is not configured
+	ddev exec bash -lc 'grep -q "^APP_KEY=base64:.\+" .env || php artisan key:generate'
 
-npm-build: ## Runs build to prod
-	ddev exec npm run build
+storage-link: ## Link public/storage to storage/app/public
+	ddev exec php artisan storage:link
 
-clear-cache:
-	ddev exec php artisan cache:clear
-	ddev exec php artisan config:clear
-	ddev exec php artisan route:clear
-	ddev exec php artisan view:clear
-
-migrate:
+migrate: ## Run pending database migrations
 	ddev exec php artisan migrate
 
-serve: ## Start local server
-	ddev exec php artisan serve
+npm-dev: ## Run Vite development server
+	ddev exec npm run dev
 
-clean: ## remove cache and local dependencies
-	ddev exec rm -rf node_modules vendor
-	ddev exec php artisan cache:clear
-	ddev exec php artisan config:clear
-	ddev exec php artisan route:clear
-	ddev exec php artisan view:clear
+npm-build: ## Build production frontend assets and module registry
+	ddev exec npm run build
 
-swatch: ## Run style rebuilding
+npm-watch: ## Rebuild assets when source files change
 	ddev exec npm run watch
+
+clear-cache: ## Clear Laravel's cached bootstrap and compiled files
+	ddev exec php artisan optimize:clear
+
+serve: ## Show DDEV project URLs
+	ddev describe
+
+launch: ## Open the project in a browser
+	ddev launch
+
+clean: clear-cache
