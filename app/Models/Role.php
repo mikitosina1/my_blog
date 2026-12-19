@@ -5,7 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
@@ -34,17 +33,7 @@ class Role extends Model
     protected $table = 'roles';
 
     /** @var array<int, string> Attributes allowed for mass assignment. */
-    protected $fillable = ['title',];
-
-    /**
-     * Defines the many-to-many relationship between this role and permissions.
-     *
-     * @return BelongsToMany The permissions assigned to this role.
-     */
-    public function permissions(): BelongsToMany
-    {
-        return $this->belongsToMany(Permissions::class, 'permissions');
-    }
+    protected $fillable = ['title'];
 
     /**
      * Defines the one-to-many relationship between this role and users.
