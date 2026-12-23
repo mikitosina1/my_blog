@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'react')->name('home');
 Route::view('/about', 'react')->name('about');
+Route::view('/impressum', 'react')->name('impressum');
+Route::view('/datenschutz', 'react')->name('privacy');
 
 Route::get('/lang/{locale}', [LocalizationController::class, 'switch'])
     ->whereIn('locale', ['en', 'ru', 'de'])

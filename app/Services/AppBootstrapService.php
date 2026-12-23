@@ -112,6 +112,7 @@ class AppBootstrapService
             'basic' => trans('basic'),
             'user_cloud' => trans('user_cloud'),
             'auth' => trans('auth'),
+            'legal' => trans('legal'),
             'register' => trans('register'),
             'errors' => trans('errors'),
         ];

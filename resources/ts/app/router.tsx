@@ -6,6 +6,7 @@ import About from '@/pages/About/About';
 import Home from '@/pages/Home/Home';
 import {LoginPage, RegisterPage, ProfilePage, SettingsPage} from '@/pages/Auth/AuthPages';
 import NotFoundPage from '@/pages/NotFound/NotFoundPage';
+import LegalPages from '@/pages/Legal/LegalPages';
 
 import modules from './generated/modules';
 
@@ -24,6 +25,8 @@ const coreRoutes = [
             title: 'about.about.title',
         },
     },
+    {path: 'impressum', element: <LegalPages page="impressum"/>, handle: {title: 'legal.impressum_title'}},
+    {path: 'datenschutz', element: <LegalPages page="privacy"/>, handle: {title: 'legal.privacy_title'}},
     {path: 'login', element: <LoginPage/>, handle: {title: 'user_cloud.login'}},
     {path: 'register', element: <RegisterPage/>, handle: {title: 'user_cloud.register'}},
     {path: 'profile', element: <ProfilePage/>, handle: {title: 'user_cloud.profile'}},
